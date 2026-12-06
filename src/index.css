@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --yw-bg: #ffffff;
+    --yw-bg-subtle: #f8fafc;
+    --yw-surface: #ffffff;
+    --yw-ink: #0f172a;
+    --yw-ink-secondary: #475569;
+    --yw-ink-muted: #64748b;
+    --yw-border: #e2e8f0;
+    --yw-accent: #1d4ed8;
+    --yw-accent-teal: #0d9488;
+    --yw-danger: #dc2626;
+    --yw-success: #059669;
+    /* Legacy token aliases kept compatible for subviews */
+    --v20-bg: #f8fafc;
+    --v20-surface: #ffffff;
+    --v20-ink: #0f172a;
+    --v20-ink-dim: #64748b;
+    --v20-ink-faint: #e2e8f0;
+    --v20-accent: #1d4ed8;
+    --v20-danger: #dc2626;
+    --v20-success: #059669;
+    --font-display: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", "Cairo", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .dark {
+    --yw-bg: #0b1120;
+    --yw-bg-subtle: #0f172a;
+    --yw-surface: #111827;
+    --yw-ink: #f8fafc;
+    --yw-ink-secondary: #cbd5e1;
+    --yw-ink-muted: #94a3b8;
+    --yw-border: #1e293b;
+    --yw-accent: #3b82f6;
+    --yw-accent-teal: #14b8a6;
+    --v20-bg: #0b1120;
+    --v20-surface: #111827;
+    --v20-ink: #f8fafc;
+    --v20-ink-dim: #94a3b8;
+    --v20-ink-faint: #1e293b;
+    --v20-accent: #3b82f6;
+    --v20-danger: #ef4444;
+    --v20-success: #10b981;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--yw-bg);
+    color: var(--yw-ink);
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] {
+    font-family: "Cairo", var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: "Cairo", var(--font-display);
+    letter-spacing: 0;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.v20-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--yw-ink-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle clean scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--yw-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--yw-ink-muted);
+}

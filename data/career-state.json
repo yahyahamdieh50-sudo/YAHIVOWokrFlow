@@ -1,0 +1,658 @@
+{
+  "workspaces": {
+    "ws-yahivo-demo": {
+      "encryptedProfilePayload": "18fd98bedbd2e03a16cad5af:152a4af1158e690898fed2212a510245:ffda8ee4bac7e6c4e2a7dca390eb2c6feb854a308f2ec2061e9815daaa640d1249dfc914a20ed65c503577e2e48ca872a0d755c8a08242cbf422855b87cc31ef7e9b5ed7605c7dfd0957e87356b59887ede5b9b007ba768efbc73d0f852b120687c4f34e985d80993c40ef160b24cafd5aed48b6ec4a692b0bfc45042823350cc22d247b86bae04178f58a8c775bcd2246586e859dfeaf153272f1e2a035d92337d179e5462f2e6b5481494bcf94cf8c32a8739915a3c6fc7f60e7e1f8d97bbfe1460f981abbda8d92873cd2926fbf3f73a891322a2d7baae670e5a62b284b9feeec22556c825dbb9285a9fa61c1739b1492bf8f117907cd0e3e8aa08fb5a08bf2cf3365d21da69ea93532548ed26e9ea9960a04932344e378f18e6447b1bf9b6a57c2376beab7036ec69da70b3e693002fbd3fba20ca06112f60451c1247d5d9566def3ea938f056826262fde1bfbfbf8d0068990efa43e96428652a1d645f73fd6531dc27b695be213ee9db5ac21be1aeefd99f10535e0ad0ae6177ed09f3a2bb3c21071dd6c8c57d2fd4b9fe0bc26e7e767321b40c6de028a4fd7e5bc4d1c4394d14f819f51d41813d2004fc955495d473fae5fef4df3110128132eb034e136882beb3ce4d386a2c0c295587180017257a1abf7ea94a0d90d00f4a497bd2e712a8fe778622cd9ac5392d8f45a5e5b9473d813c872ca93cbba5ebd96d764a0f3c0527dc158b34bb940d25951263bc578cf92dd791d528e6c0d238de7000a7dbc3733612b8762acb6f61127c4b8276d2324ab9e8df78d20bb1bdf0f39349656ae890d3f6825a78568367f38a699ae9a5f657dbd30ed02944bfad2e20408d6ce708016d040db0ae34bbf30aef301edce1c3340be6f28f307aa2e7cad8e8cc9f1d0f1bd75f0addfc21b6e560e1a16b26be5a91b7ae2d6108fed68d2a14aca936e748875d98c5073e56aa87c36dd527c8260f47deecccb0ce9f9a3e3f11de7cef21d574489a0eb5b2a934c81d5b39ff7c4ae757ea035515e87162e412ba8ba2301a49a67eb2d343e1aef286e9de5a2dc46ea36d06f7a6b03363ceeac294328bcb930587b3bb39d4ccfdc1a4029df1b92ee521f7364923f5986dc09fe6c31edcd33f13f4b22e5a1911a85cfbfcd24d95b085222fca8b3a49a0f327c810f67e823c320ae506b496a8dc46ce31862f81337f97b69cfe1ccbc0b4cdb45135c761d0aec7cc23583e9d63311c1ec39d620b3e89cf146cab9f6daef522b29fed1d305a07554954ddfb51b9d016bca06ba3717b78953983f23a4565b45d45816cebbe484c39449c8ae418d29cfad78e84e4387a90190a166c60063b10ab57b2f2dc959f84eff918881ad3528713298575f54bdb2c4280a6c49ba2ffbc37983b894fcfa849ac758c4eeb39874663ced5b3b72e3368acde3d023326bf22c66f1bcb6df432283c6c5a6bdca3924eecada4d576df54adac069665cd162dc838a0b3021e53be8be189d5a7920cfd3284219c136c4d5ebe003acfc30ee0f8887d23aed9ae00c5343397d72d1f5bfd50cc0a2790c7717b9bde2aed101ce5312dc42d516e97936fd025d1a2e063b3ce1e0133341e39d632ac9ec488b9ebd756936cb72ec56c9719e6e3666a61d9f15ed50fb85436fc3d6fc389d7d8e773a10691c53f556e7af4329521dbbae6f719252be12cce33256076afd7d1c88927d43b199aecd12a60d38854051d7312e621f03b65ca5d5be3d54cb36beb67fad0af409223c452511adcdd2f55ff667d999339333df8cba93cd879a3e5d443ef117dd5843d6277aea4d7c23f398abdd92f9b7a9cfdd55da9e95b147d5f28481edb75d9641586a222c26d66ad31c9e15b6e7214381535344246c85da0564f1826f1324a00e35cc72e091fb79732c2f332ee590fd5ad3fb5930ffefc88ada1ae096517dea7e370c69b27dd9640279c81071bf6eeba768ed5ed574b977b96b8f389e3b4797dede4e062cf43a96922f5ae70efa66bded0f9568a9e37e0246807bb53d5942ccedb823e92281bbba53033e2a9124231e109eaa2a1146290be37e70256ca28f7a3904226d933c12572a8234dedd6ef8e655699cc10ab7e5f6b0f95ca173154cd42a494a59d9a990b20b9db8a9a5c69855c8ff1649da414d83b57c338d681589d37b7ad67c2579f0399b45ae87de7b454eb173ede4bbef6910b207f2fe9220ca0aa4a622d2d2060795a71708e89bd540d7d8ce09bfd97b391e23eb31b2c7634536fdce2acd7330a7dbfd94de08dfa137142e33adbb8735d4a6d746fd4c273bd9226eb31d9dc4866ab521f39f45df164e5e48b15b12308b5b69d082dcbb76f95f4e2690c4818041d8f52be057807a598c6dab770a52cd837e60b1293d01f95910e9abd14c51b0410fda5134456db0d5083fc187689b24fd4a509ac4cd3001019f6f0f182e9826cd3c07bd22403fe7f0f99750dae626cbdecf0fc6289a7571790072894654500a6d51b52d3a3fc2db98060aea758eba9a25dca1f65ca7f5e585e82143d4968c4c3408d4e952ef1443c936f8f55b22ac56b6d87a07db585d36bf65de9723833d70ad34fdad9c680b0e4989268a07b05ca78b4757e729ae0f3afca1369207014784bd21e0c48279a289a6e56fd626b36e809ef7366ca3b967cccc7731f2c45fd0916509f9a895b10a23c942203c4b804d3223660c7459d6a6c2a3c793b91ffe2abc10285c529b4d511cf1eb502b5011a21fcc6bd0d2a7cc12c3772b5e37a7cd6b6e625cf14a67372861a2efd5dc68d5aa79f5baf571f282434faed6ff0c6cb9cca0c7a48b95d3d1a3259ac168791cefbd30777a5b1d531c2241ce7ef19fc7c6a63cc21db5665dc62b7e6588535ee958d92a594f6e8b17e513b85f9ee407d5c29914f734981b1d33eaa0f6f9a403d82b5ccd037f6db066c9e132ed93c5382cc25cc3b94536fb059dbdb1aaf5827aa3a99ca6c456a7925143cc742bd7de3383ea48fbf3d4b6f5fc176f7e799d9654a29e3e33bd773c72695e3ff11dab54b3c377d17ac6926d49612a6cd58a80f1cc241db78f392b32abed197fb70fab2f6344f01b6bfb813945bafac5219d6b64528cc788a9672361ac864f91be8ab5a37e2eefe2b4d51cb1a72510f29850d14f7b7e7d9f7f8c3b202d7692908e72de5455881ac5e90dce44140ca544f047eb96f383ae9518c83deb9e35a53cbe8bae20712292e765e78e11777b85676b8a7b63f061bc4cc8d5d99174f5e8623d3ad1fbbec39c48b1bdba8fb7b742ae990ca1f1ae1c1e642fd873e0b2186796dea7395872ee3769e0ecd92a0bafc1556dffd493d1b3e77ad145a298b662c4b168162bcaa830f48c200c9b3f6478bea992fbac0a8e1058345b74ef3da99cefccfb10c720d44e100f08e3b640bfb0def10c798cb600fc28b8a5f680206d33aa544ef0ab22f954f472ce1176438b19cbc71000157608143d12d360e8b12450bfb84da41e774b7d56fa94a4659015e36423e04439e36be1b664998590d649a879015487165821120c25062d92198106b79e65182e106947e74f1e07a2fe81ced6c040519f6f77adb9370a3ef4838b71b86ae08f0254d2ddde5d11eb3ff9ccd54c62f626cf06af5ec034d7639a600a61405a65f77eba3d2d5944b897eccdc371383dcbd75cac85c2822599be4366db5329501b3d0cf7b317a8f67d47684cadcab0f045a9a4a08f0185e4d866b308a0637be22574ce84bf9d2676b63337a406e525331621d84a48e390cafaff4b2549efbbeab349f7beb96b8e6d0e5534bf19d46286b63e7fd80a650d3ce4ae6e21a0306d79f73d70607c3de181413330bd32b3cdd636bfdfecc4e4d04361a93c9685a06f1275a6beb64c161d3875b980a7993d44f5403759ad4cffa4f27bbefb9d5a44643882d37005f203adc0ac02b81f9a714c05ea0b4896bc0cdac2f41cfa228b41356162f8e8358ec7e4a7fc4e0354036fcd1f2079e60614efb4a8e5cb36e6b7c14e67a928e2e030043f503443bafc11b0176854150f5e0aa895239ec7116bd0ed199e313d85b6f4c6718cfb491d378b3a1d1a848f21090ccfbdfd7f506e98aaf75ef2f4521a47fc10c2edee2ebd6f18362ac28b9842e7f5dbfd7564336e422fae8bcd545498c06a37a567637a522092079d2e469008ebbed7e1611bff5741c21a268bf538900b2c4733366d9d1571262abd4a9b68022d6fa001f4fac88e347a8709d33af3402d76cc5c86833fc88628741992a13b32ea5429c1d5343fc1abd7b3927356382bdf40cef7526c2e417fb5dbd35466e9b09c6890a0af20cd161d045f3d520e9443a106e3c1d5d0b9d3ff0f96",
+      "encryptedEmailTokens": {},
+      "stateWithoutRawPii": {
+        "workspaceId": "ws-yahivo-demo",
+        "jobs": [
+          {
+            "id": "job-carrier-hvac-dubai",
+            "title": "Project Engineer – HVAC Modernization",
+            "company": "Carrier",
+            "location": "Dubai, UAE",
+            "platform": "linkedin",
+            "platformLabel": "LinkedIn",
+            "officialApplyUrl": "https://jobs.carrier.com/search-jobs/Dubai/29289/1",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$8,200 – $10,400 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-03",
+            "compatibilityScore": 96,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "BMS Controls",
+              "ASHRAE Standards",
+              "Testing & Commissioning",
+              "Contract & Vendor Management"
+            ],
+            "preferredQualifications": [
+              "8+ years GCC HVAC retrofit experience",
+              "Verified energy retrofit kW/TR optimization"
+            ],
+            "description": "Lead turnkey HVAC modernization and chiller retrofit projects across commercial towers and district cooling clients in Dubai. Manage engineering submittals, OEM equipment commissioning, BMS integration, energy savings audits, and site HSE governance.",
+            "matchedSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "BMS Controls",
+              "ASHRAE Standards",
+              "Testing & Commissioning",
+              "Contract & Vendor Management"
+            ],
+            "missingQualifications": [],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-trane-chiller-abudhabi",
+            "title": "Chiller Project Engineer",
+            "company": "Trane",
+            "location": "Abu Dhabi, UAE",
+            "platform": "company_career_site",
+            "platformLabel": "Company Career Portal",
+            "officialApplyUrl": "https://careers.tranetechnologies.com/global/en/search-results?keywords=Chiller%20Abu%20Dhabi",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$7,800 – $9,800 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-03",
+            "compatibilityScore": 94,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "Centrifugal & Screw Chillers",
+              "Chiller Plant Engineering",
+              "Testing & Commissioning",
+              "District Cooling",
+              "BMS Controls"
+            ],
+            "preferredQualifications": [
+              "Hands-on chiller plant retrofit delivery in UAE",
+              "ASHRAE design certification"
+            ],
+            "description": "Oversee full lifecycle delivery of centrifugal and water-cooled chiller installations and plant upgrades across Abu Dhabi. Coordinate chilled-water hydraulic balancing, VFD upgrades, commissioning protocols, and client handover.",
+            "matchedSkills": [
+              "Centrifugal & Screw Chillers",
+              "Chiller Plant Engineering",
+              "Testing & Commissioning",
+              "District Cooling",
+              "BMS Controls"
+            ],
+            "missingQualifications": [],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-jci-mechanical-dubai",
+            "title": "Mechanical Project Engineer",
+            "company": "Johnson Controls",
+            "location": "Dubai, UAE",
+            "platform": "bayt",
+            "platformLabel": "Bayt",
+            "officialApplyUrl": "https://jobs.johnsoncontrols.com/jobs?location=Dubai",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$7,400 – $9,200 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-02",
+            "compatibilityScore": 91,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "MEP Project Management",
+              "HVAC Modernization",
+              "BMS Controls",
+              "AutoCAD / Revit MEP",
+              "Energy Audits"
+            ],
+            "preferredQualifications": [
+              "Integrated building automation & HVAC retrofit experience",
+              "Strong commercial stakeholder management"
+            ],
+            "description": "Execute commercial mechanical and HVAC upgrade contracts in Dubai, integrating Metasys/BMS controls with high-efficiency cooling plants, managing subcontractors, schedules, and QA/QC documentation.",
+            "matchedSkills": [
+              "MEP Project Management",
+              "HVAC Modernization",
+              "BMS Controls",
+              "AutoCAD / Revit MEP",
+              "Energy Audits"
+            ],
+            "missingQualifications": [
+              "Metasys OEM certification (nice-to-have)"
+            ],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-daikin-senior-hvac-abudhabi",
+            "title": "Senior HVAC Project Engineer",
+            "company": "Daikin",
+            "location": "Abu Dhabi, UAE",
+            "platform": "gulftalent",
+            "platformLabel": "GulfTalent",
+            "officialApplyUrl": "https://www.gulftalent.com/uae/jobs/title/hvac-project-engineer",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$7,200 – $9,000 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-01",
+            "compatibilityScore": 89,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "ASHRAE Standards",
+              "MEP Project Management",
+              "Testing & Commissioning"
+            ],
+            "preferredQualifications": [
+              "VRV / VRF & applied chiller systems portfolio",
+              "Abu Dhabi municipality approval familiarity"
+            ],
+            "description": "Lead applied HVAC and chiller project engineering across Abu Dhabi commercial and institutional developments, ensuring ASHRAE compliance, contractor alignment, and on-time commissioning.",
+            "matchedSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "ASHRAE Standards",
+              "MEP Project Management",
+              "Testing & Commissioning"
+            ],
+            "missingQualifications": [
+              "VRV/VRF factory commissioning certificate (preferred)"
+            ],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-adnoc-mechanical-abudhabi",
+            "title": "Mechanical Engineer",
+            "company": "ADNOC",
+            "location": "Abu Dhabi, UAE",
+            "platform": "indeed",
+            "platformLabel": "Indeed",
+            "officialApplyUrl": "https://jobs.adnoc.ae/us/en/search-results?keywords=Mechanical%20Engineer",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$8,500 – $11,200 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-11-30",
+            "compatibilityScore": 78,
+            "compatibilityLabel": "Further qualification review required",
+            "requiredSkills": [
+              "MEP Project Management",
+              "Testing & Commissioning",
+              "Contract & Vendor Management",
+              "API 610 / Rotating Equipment",
+              "Oil & Gas Process Safety (HAZOP)"
+            ],
+            "preferredQualifications": [
+              "Upstream / downstream oil & gas plant experience",
+              "ASME Section VIII & API rotating machinery standards"
+            ],
+            "description": "Support mechanical reliability, static/rotating equipment integrity, and industrial utilities engineering across ADNOC onshore/offshore facilities in Abu Dhabi. Requires strong oil & gas process safety and API equipment standards review.",
+            "matchedSkills": [
+              "MEP Project Management",
+              "Testing & Commissioning",
+              "Contract & Vendor Management"
+            ],
+            "missingQualifications": [
+              "API 610 / Rotating Equipment certification",
+              "Oil & Gas Process Safety (HAZOP) experience"
+            ],
+            "isDemoListing": true
+          }
+        ],
+        "applications": [],
+        "recruiterEmails": [
+          {
+            "id": "remail-1",
+            "provider": "gmail",
+            "senderName": "Nadia Al-Khaled (Talent Acquisition)",
+            "senderEmail": "talent@carrier-demo.example",
+            "company": "Carrier",
+            "subject": "Interview Invitation — Project Engineer – HVAC Modernization (Dubai)",
+            "snippet": "Thank you for your application. Our UAE Modernization Engineering Lead would like to schedule a 45-minute technical interview covering centrifugal chiller retrofits and BMS commissioning.",
+            "receivedAt": "2026-12-06T11:47:57.658Z",
+            "classification": "interview_invitation",
+            "isDemoRecord": true
+          },
+          {
+            "id": "remail-2",
+            "provider": "outlook",
+            "senderName": "Trane Middle East Recruiting",
+            "senderEmail": "careers@trane-demo.example",
+            "company": "Trane",
+            "subject": "Application Received — Chiller Project Engineer (Abu Dhabi)",
+            "snippet": "Your customized CV and cover letter have been logged in our Abu Dhabi engineering hiring review queue. Expected recruiter response within 3 business days.",
+            "receivedAt": "2026-12-05T20:47:57.658Z",
+            "classification": "application_update",
+            "isDemoRecord": true
+          },
+          {
+            "id": "remail-3",
+            "provider": "gmail",
+            "senderName": "Johnson Controls MEA Talent",
+            "senderEmail": "recruiting@jci-demo.example",
+            "company": "Johnson Controls",
+            "subject": "Quick Follow-up: Availability & UAE Notice Period",
+            "snippet": "Could you confirm your notice period and availability for a brief screening call regarding our Dubai Mechanical Project Engineer vacancy?",
+            "receivedAt": "2026-12-05T10:47:57.658Z",
+            "classification": "recruiter_reply",
+            "isDemoRecord": true
+          }
+        ],
+        "emailIntegrations": [
+          {
+            "provider": "gmail",
+            "displayName": "Gmail (Official Google OAuth)",
+            "status": "not_configured",
+            "connectedEmail": null,
+            "oauthConfiguredOnServer": false,
+            "lastCheckedAt": null,
+            "scopes": [
+              "https://www.googleapis.com/auth/gmail.readonly"
+            ],
+            "note": "Configure GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET in server secrets to sync live Gmail recruiter threads. Demo email monitor records shown below."
+          },
+          {
+            "provider": "outlook",
+            "displayName": "Outlook / Microsoft 365 (Official Graph OAuth)",
+            "status": "not_configured",
+            "connectedEmail": null,
+            "oauthConfiguredOnServer": false,
+            "lastCheckedAt": null,
+            "scopes": [
+              "Mail.Read",
+              "offline_access"
+            ],
+            "note": "Configure MICROSOFT_OAUTH_CLIENT_ID and MICROSOFT_OAUTH_CLIENT_SECRET in server secrets to sync live Outlook interview invitations."
+          }
+        ],
+        "autopilotEnabled": false,
+        "autopilotRuns": [],
+        "subscription": {
+          "planId": "career_pro",
+          "status": "trialing",
+          "trialDaysRemaining": 7,
+          "trialEndsAt": "2026-12-13T14:47:57.658Z",
+          "billingCycle": "monthly",
+          "requiresShopifyOrBusinessAccount": false,
+          "cancelAnytime": true
+        },
+        "security": {
+          "encryptionAlgorithm": "AES-256-GCM",
+          "cvEncryptedAtRest": true,
+          "emailTokensEncryptedAtRest": true,
+          "strictOwnerAccessControl": true,
+          "duplicateSubmissionGuardActive": true,
+          "noQualificationFabricationPolicy": true,
+          "officialApiOrRedirectOnly": true,
+          "lastSecurityAuditAt": "2026-12-06T14:47:57.658Z"
+        },
+        "dailyAutomationSchedules": [
+          {
+            "id": "csched-daily-search",
+            "name": "Daily AI Job Discovery & Compatibility Scoring (07:30 UTC)",
+            "cadence": "Daily · 24h",
+            "enabled": true,
+            "orchestratorWorkflowId": "wf-template-g",
+            "lastRunAt": "2026-12-06T08:47:57.658Z"
+          },
+          {
+            "id": "csched-cv-tailor",
+            "name": "Auto-Prepare ATS CV & Cover Letter for Matches ≥ 90%",
+            "cadence": "On High-Match Discovery",
+            "enabled": true,
+            "orchestratorWorkflowId": "wf-template-g",
+            "lastRunAt": "2026-12-06T10:47:57.658Z"
+          },
+          {
+            "id": "csched-followup",
+            "name": "Recruiter Follow-Up & Interview Reminder Check",
+            "cadence": "Every 12 Hours",
+            "enabled": true,
+            "orchestratorWorkflowId": "wf-template-g",
+            "lastRunAt": "2026-12-06T12:47:57.658Z"
+          }
+        ],
+        "auditLog": [
+          {
+            "id": "caud-init",
+            "timestamp": "2026-12-06T14:47:57.658Z",
+            "actor": "System",
+            "action": "CAREER_VAULT_INITIALIZED",
+            "target": "ws-yahivo-demo",
+            "detail": "Qantara Career AI initialized with AES-256-GCM encrypted CV vault, duplicate application protection, and Central Workflow Orchestrator link."
+          }
+        ]
+      }
+    },
+    "ws-career-sub-test": {
+      "encryptedProfilePayload": "892ff677ab24d9fa4d84fbc5:8d55f42f05d41ac84c8175b4aac8065c:3b12af7eb92dd8497e73667d82dcd35f0c4988a4b42d1f3b6b3f5e91ed2184e02af59e4735e970e85d693d5f597fbb3658ece41501d243ec8406902e92267b1ec5c6e1f530cd7e57d934d51eb2ef6f8c04276fb732a928d2195a8e396e4d835733c1108b3ab347691aa6aa9bb531316575cfc3f65dd04ff6f2f38003943745f44a84c10951f57c597254d4612c0c7e1652116687d7c9b6d339c042afa163d4aca0a4be3c60e8c0850accce0619efa411f604db1944292b594428774b36ba753938b569b53d220fc6cb8d8f27215ff35d1b1860b3c2e8c90022d448df9551bc414821e152513fca98612f599a7c5797dabe69da8625fe4996190bf4012ae70ae8597593ad2460f98519f23021f30ba7c5c1b675bf9eec3e7e8da986407dfafd165f12afa36cfe31e3c342a9d9bbc433d930e913c780be7c3eaea798521ec791ae60bc302f33b4b539192f2e7c874250eea7a25b7cb1dfc86cc13abac21b54fb2f30288cdf8bbeefe03c5f5f96513bdd10923b8b15bb7b3acb55d59f456ad00c7d5b794e746b65ef12fbab6f478cb350fb48ec9623080e47bef9257ace24eae047e291b041f0e7c025c0fde1913aa797ed404ae3b636f0b5e2a6b4839822e4365c053effbc34890a680e65766a24e45446e89359aed33d73a7e7eef7e84743e30022403cc1099efb73473387745f5360c531b9feb12a79ee46ac49af91720b419c4496d190754872a77cbd4b575925f22e35a9908ba1ac09acd9b668e1a07552f6313d0385ef34eba8d04c13b6d048f83b064d076b9ddd4bfae69aaa4ada780848048c9d9570d3a25eb908077b577c7ab1c66296ef9e9d9062b7bc4a93f5f484eceda1769edde27034a7d40abf45b6673b62e1e9e4bde57cace7219816d4b385bb4d13af39b06ef5fed45edf6e19ff0fd504e269470cc5d284188504ff6d6cbfc766e1d13bd9a8f5ec9c34bf267b35275ecbaf05c79565bb5f76092d6fbd300d79509650894fa346ba5141c551c635a032c130a0bc4b43a6214e6380417bc9037900d121468afed95f6932baf8e9826013455615b297076be01f8b43b3c44bf26105dd57884fcf16b7c0709451d4d2cc5c9b83c4f6fd7e54cc9ced4e6765d067d21d739130e3f2c820c8f9e0527e8b60b786f240b3ca5bc75f8286c4bc326aae90b71e702e84d372ccfb717e8a765a85b26d2358cc8ae4fc3c1a6955b89a5f38f6b8fcb4602610d82768f96a0efc098f57a9d2331b44f2c8f6b719b8f4e50f28fe8ee5065ae39daa9a941886cb602fecf07604643be6d4d00fbf3018e5a4e31187be52c307289e7baac8b318b6e3843879382ca44e8f373eff51ca3cf59da6b38df9f6137e48b506107f0e6a0b7c6fedd3ee99872184222a3b66bc1f238188561add401bbeccf1be7fa1f6b7c1348ca83dd72412655a4bbd0a883e17c6368e299198cca84f0223de26d61a6c14c2e59d769203a49f40722b177b4f18222dc49a6f54ead3195565ecba327ef26cd061d071cbf71f2af49d686e7e09b852ced621f206c951f15b6dc4287f8b95b10ef60c004b9760872afffa4867db179c5f970c36df20cf2c1a9beaf8198ce092b6cb01c747e254faa3954d9d6be9d7b0b85ed9ca798390742d0584495283a9ac62950cf109de11f8296043e034f5c06714528ee605612abc4128c9ff4535ef46ff391191aaba7587b24621605973a4b898b9573d1bc1ce925ae9e48f8635d8f4ae77c34469bdd7c530efe6bfbf50687c244bdb91c28213d3979f1b5c8382e22e1552d630381fbbc51900d545b765c79c5b6c12d6b5d22b7fcc1f91b943357bcd3035b3810059c1c773247d85fdb7b598517815a59e3f1f7e9d3b48868f16686b832c1ff2a48d93242d63bf8a1bc77bab73682aeb0703ceebac059385afeb77c08f8e695138608eab31e45b6aba61649f420bca334d580f61ea222b97964d5388d881061f340c338e899b4a4bba5222fd75e33d858d3f857f3e22b349f1f2f8030ee08005e6fe0462f8830700557a41b94e8f7750cb6203513aa6aa35bb1270d24489b2739a7ba7510eac9aedd386ae126dbcc17ce68bfa74a5ce2d5fc73b76ac01bcf25bb0334092a9ef31ff026cc344e5ab6006561d44c59b9bca743896c96271c5269507ec1f641a4b989e2564b6f16b77f21370fe6064e1a40a120ef1b918db50016afd45ab3d0f8d7ae92782ca4b0d12253b39dea3d2eb63e7785e95aec8b7c0ace4712675c3ed40161dc09f743e585160da96055fb9c2d7948f5367bc151411ed961b2c751eb785a5cbf55c7aac2974c596187500d6b077e75209f0635419efeb1dc6653f968c782de0f39cb7e9a654adb44a2200a6e436abd2a986703e9326e8247d954ee030df0a572c3b4a3a1b95ce4ba12880be7775680e37b61363dc011e73b6f71e9cf61ac75e746f8d6657702bacb8d0b32332a5ad2802592b9305f4646555a53b3cbe1572de2066876b4f6aa8b47abf8bc66d06f6df942c183a1709f70114977e08c29db632ce23c92b243ba0c7bade91ba382c19b6803e965abf3276e9cd7171d3f6692d652d37113be3281465d4ad8a504546e84900ef6725b53ac7b3f7ef0192e025cf661349fd2d04da622d5ba8d73db27e12a69a5a79c14788780655b2c7900c20f982190b22c86fd0f4e1359a38f1ac5cec148653e78de683858c40af78466dd83545f2401fbdcbded15925b236a710f03a85cdf6960a1b04c316bcdef78d3afedfd521cbd596d2f6f1d3ad140f7b63fef073782642fab4c2bcb4dfae6ecf5f1a1221a9e1798f0ddc36cae44b8dc39e4b31b582c6e78225b96513112ff759db8fc2b3fea9676a32d34ea9fa5b62eb1680763e7c4f445c0fa42c6a0fdb8ad39ee2e526d39404335914efd1258b055d24b559b7fb9a6001ce24c2911d6f31363911e3ea2249ecbf4d19cd2a4d174efbc513d70bb1454481facda5340c3088e17184946376a8896edff9b1063f5b235cde297d18d8ad1d326d78f80e7a6a71b001ec4cf2559eb76da13ac7140fb4d991fbfe9238fc0370402873a0afc682fa8bfb1b38b7553732c5fc7c9d040069e6b3f2ac019ab49f111860755d9409f915ca15c84bc98a6dcd69125d68ab90e66f73d9fbbebfcf4ace635536b107ba83cd60750ceeda9eb58294001665e95a0e0876b98c1e8c528367af8f7aad16444c22a61573242e9dc3236ea24e391ff06a83673b7e01737876a14abb8efc168fdde6f3e58f5b854af9aa4b916e0fb0a596e84c89cc482fec5ba4bd1da93056a26aedfa6e60faf27f4e3a0fc3d8c988ce88f36ad507aa103a320232b46ffc0f173d10b9682b31aa8f9d860443cfcfa3a7844a64153175202fcab7bf04b90cdd219c86e9ebfbe250b3a370d9c5acacaa12e5a54c07cb609822053739c0748cce2632a96b50cc77cce90421406cc331b2cbfa328ba7fa16a3da89a3a109e63e3653d8fda282735969b044190ae84fc29e4b326efde87be0b0551f3f72988fa0745afb1d5f41bd94e0a95896701f98b234bf33dedfb87ff586d08768d5dc7459046d6e7b37e4befa079b21656a782e58b1ae902793c5e061fcd116cecbf5c19474b62da3f55901e65928254b438b72566c163e5a6bc250da33f2d01726bce82ba87af08f517a074d8f800b7ffdc81fb5222ec7df25ca684c733b65a4f639f0c7107c72bf7f4df18e97a49342e56c5537ddb63f51de3192bc70ca208d421aaaacb59298dbd2284d5be8bbf33655b0b65ee73e831f26e10442a0b61daaf0f8cc256c9932641e56735503de38c55353ad8d7ef028a2b495fb1d545b70a8bd99b48ffcd924195588a2140f877a790ad2253423d6ba33516caa26981497bc1363e11768e526357d1bc213eae4478382502735148c12ed7dfebdd7cf3afa186631b237f2136e47fde527cb5074ee5bec2fd26a865a683a989c784124e15585e3846f21984546bf109b2f276833f28dcfcf885f2d22316840bb1e4954f7b791a04f03b26bf5506935bde4d944fb35020385c02f5bfcd53e95c7a6a070357bc86c10701ba16d72a801895993336301936647de8f6a18c7f5d045859c286d01f4312633ba8a5a11909457f52fbaa845ade7872a0e5243c59895a2a875d547169e28d5cf9d622edb9a3e8b16941b00e929c0991eda49338f0ff1f2d1349df81d37125787709581c26f07a489e51996cafca4655e43458f6cbf53611df30b431b016efeb37aa2a71f0cd67bfe6f608d56f3f7238b5a415bc1e796e316890e390b93282c053d1363cbc64afb4107ccc102ee635d0c354dc440ff2f021b3d04d9ebf485ab926d2778",
+      "encryptedEmailTokens": {},
+      "stateWithoutRawPii": {
+        "workspaceId": "ws-career-sub-test",
+        "jobs": [
+          {
+            "id": "job-carrier-hvac-dubai",
+            "title": "Project Engineer – HVAC Modernization",
+            "company": "Carrier",
+            "location": "Dubai, UAE",
+            "platform": "linkedin",
+            "platformLabel": "LinkedIn",
+            "officialApplyUrl": "https://jobs.carrier.com/search-jobs/Dubai/29289/1",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$8,200 – $10,400 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-03",
+            "compatibilityScore": 96,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "BMS Controls",
+              "ASHRAE Standards",
+              "Testing & Commissioning",
+              "Contract & Vendor Management"
+            ],
+            "preferredQualifications": [
+              "8+ years GCC HVAC retrofit experience",
+              "Verified energy retrofit kW/TR optimization"
+            ],
+            "description": "Lead turnkey HVAC modernization and chiller retrofit projects across commercial towers and district cooling clients in Dubai. Manage engineering submittals, OEM equipment commissioning, BMS integration, energy savings audits, and site HSE governance.",
+            "matchedSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "BMS Controls",
+              "ASHRAE Standards",
+              "Testing & Commissioning",
+              "Contract & Vendor Management"
+            ],
+            "missingQualifications": [],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-trane-chiller-abudhabi",
+            "title": "Chiller Project Engineer",
+            "company": "Trane",
+            "location": "Abu Dhabi, UAE",
+            "platform": "company_career_site",
+            "platformLabel": "Company Career Portal",
+            "officialApplyUrl": "https://careers.tranetechnologies.com/global/en/search-results?keywords=Chiller%20Abu%20Dhabi",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$7,800 – $9,800 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-03",
+            "compatibilityScore": 94,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "Centrifugal & Screw Chillers",
+              "Chiller Plant Engineering",
+              "Testing & Commissioning",
+              "District Cooling",
+              "BMS Controls"
+            ],
+            "preferredQualifications": [
+              "Hands-on chiller plant retrofit delivery in UAE",
+              "ASHRAE design certification"
+            ],
+            "description": "Oversee full lifecycle delivery of centrifugal and water-cooled chiller installations and plant upgrades across Abu Dhabi. Coordinate chilled-water hydraulic balancing, VFD upgrades, commissioning protocols, and client handover.",
+            "matchedSkills": [
+              "Centrifugal & Screw Chillers",
+              "Chiller Plant Engineering",
+              "Testing & Commissioning",
+              "District Cooling",
+              "BMS Controls"
+            ],
+            "missingQualifications": [],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-jci-mechanical-dubai",
+            "title": "Mechanical Project Engineer",
+            "company": "Johnson Controls",
+            "location": "Dubai, UAE",
+            "platform": "bayt",
+            "platformLabel": "Bayt",
+            "officialApplyUrl": "https://jobs.johnsoncontrols.com/jobs?location=Dubai",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$7,400 – $9,200 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-02",
+            "compatibilityScore": 91,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "MEP Project Management",
+              "HVAC Modernization",
+              "BMS Controls",
+              "AutoCAD / Revit MEP",
+              "Energy Audits"
+            ],
+            "preferredQualifications": [
+              "Integrated building automation & HVAC retrofit experience",
+              "Strong commercial stakeholder management"
+            ],
+            "description": "Execute commercial mechanical and HVAC upgrade contracts in Dubai, integrating Metasys/BMS controls with high-efficiency cooling plants, managing subcontractors, schedules, and QA/QC documentation.",
+            "matchedSkills": [
+              "MEP Project Management",
+              "HVAC Modernization",
+              "BMS Controls",
+              "AutoCAD / Revit MEP",
+              "Energy Audits"
+            ],
+            "missingQualifications": [
+              "Metasys OEM certification (nice-to-have)"
+            ],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-daikin-senior-hvac-abudhabi",
+            "title": "Senior HVAC Project Engineer",
+            "company": "Daikin",
+            "location": "Abu Dhabi, UAE",
+            "platform": "gulftalent",
+            "platformLabel": "GulfTalent",
+            "officialApplyUrl": "https://www.gulftalent.com/uae/jobs/title/hvac-project-engineer",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$7,200 – $9,000 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-12-01",
+            "compatibilityScore": 89,
+            "compatibilityLabel": "Strong compatibility",
+            "requiredSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "ASHRAE Standards",
+              "MEP Project Management",
+              "Testing & Commissioning"
+            ],
+            "preferredQualifications": [
+              "VRV / VRF & applied chiller systems portfolio",
+              "Abu Dhabi municipality approval familiarity"
+            ],
+            "description": "Lead applied HVAC and chiller project engineering across Abu Dhabi commercial and institutional developments, ensuring ASHRAE compliance, contractor alignment, and on-time commissioning.",
+            "matchedSkills": [
+              "HVAC Modernization",
+              "Chiller Plant Engineering",
+              "ASHRAE Standards",
+              "MEP Project Management",
+              "Testing & Commissioning"
+            ],
+            "missingQualifications": [
+              "VRV/VRF factory commissioning certificate (preferred)"
+            ],
+            "isDemoListing": true
+          },
+          {
+            "id": "job-adnoc-mechanical-abudhabi",
+            "title": "Mechanical Engineer",
+            "company": "ADNOC",
+            "location": "Abu Dhabi, UAE",
+            "platform": "indeed",
+            "platformLabel": "Indeed",
+            "officialApplyUrl": "https://jobs.adnoc.ae/us/en/search-results?keywords=Mechanical%20Engineer",
+            "autoSubmitSupported": false,
+            "salaryRangeUsd": "$8,500 – $11,200 / mo",
+            "employmentType": "Full-time",
+            "postedAt": "2026-11-30",
+            "compatibilityScore": 78,
+            "compatibilityLabel": "Further qualification review required",
+            "requiredSkills": [
+              "MEP Project Management",
+              "Testing & Commissioning",
+              "Contract & Vendor Management",
+              "API 610 / Rotating Equipment",
+              "Oil & Gas Process Safety (HAZOP)"
+            ],
+            "preferredQualifications": [
+              "Upstream / downstream oil & gas plant experience",
+              "ASME Section VIII & API rotating machinery standards"
+            ],
+            "description": "Support mechanical reliability, static/rotating equipment integrity, and industrial utilities engineering across ADNOC onshore/offshore facilities in Abu Dhabi. Requires strong oil & gas process safety and API equipment standards review.",
+            "matchedSkills": [
+              "MEP Project Management",
+              "Testing & Commissioning",
+              "Contract & Vendor Management"
+            ],
+            "missingQualifications": [
+              "API 610 / Rotating Equipment certification",
+              "Oil & Gas Process Safety (HAZOP) experience"
+            ],
+            "isDemoListing": true
+          }
+        ],
+        "applications": [],
+        "recruiterEmails": [
+          {
+            "id": "remail-1",
+            "provider": "gmail",
+            "senderName": "Nadia Al-Khaled (Talent Acquisition)",
+            "senderEmail": "talent@carrier-demo.example",
+            "company": "Carrier",
+            "subject": "Interview Invitation — Project Engineer – HVAC Modernization (Dubai)",
+            "snippet": "Thank you for your application. Our UAE Modernization Engineering Lead would like to schedule a 45-minute technical interview covering centrifugal chiller retrofits and BMS commissioning.",
+            "receivedAt": "2026-12-06T11:47:57.658Z",
+            "classification": "interview_invitation",
+            "isDemoRecord": true
+          },
+          {
+            "id": "remail-2",
+            "provider": "outlook",
+            "senderName": "Trane Middle East Recruiting",
+            "senderEmail": "careers@trane-demo.example",
+            "company": "Trane",
+            "subject": "Application Received — Chiller Project Engineer (Abu Dhabi)",
+            "snippet": "Your customized CV and cover letter have been logged in our Abu Dhabi engineering hiring review queue. Expected recruiter response within 3 business days.",
+            "receivedAt": "2026-12-05T20:47:57.658Z",
+            "classification": "application_update",
+            "isDemoRecord": true
+          },
+          {
+            "id": "remail-3",
+            "provider": "gmail",
+            "senderName": "Johnson Controls MEA Talent",
+            "senderEmail": "recruiting@jci-demo.example",
+            "company": "Johnson Controls",
+            "subject": "Quick Follow-up: Availability & UAE Notice Period",
+            "snippet": "Could you confirm your notice period and availability for a brief screening call regarding our Dubai Mechanical Project Engineer vacancy?",
+            "receivedAt": "2026-12-05T10:47:57.658Z",
+            "classification": "recruiter_reply",
+            "isDemoRecord": true
+          }
+        ],
+        "emailIntegrations": [
+          {
+            "provider": "gmail",
+            "displayName": "Gmail (Official Google OAuth)",
+            "status": "not_configured",
+            "connectedEmail": null,
+            "oauthConfiguredOnServer": false,
+            "lastCheckedAt": null,
+            "scopes": [
+              "https://www.googleapis.com/auth/gmail.readonly"
+            ],
+            "note": "Configure GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET in server secrets to sync live Gmail recruiter threads. Demo email monitor records shown below."
+          },
+          {
+            "provider": "outlook",
+            "displayName": "Outlook / Microsoft 365 (Official Graph OAuth)",
+            "status": "not_configured",
+            "connectedEmail": null,
+            "oauthConfiguredOnServer": false,
+            "lastCheckedAt": null,
+            "scopes": [
+              "Mail.Read",
+              "offline_access"
+            ],
+            "note": "Configure MICROSOFT_OAUTH_CLIENT_ID and MICROSOFT_OAUTH_CLIENT_SECRET in server secrets to sync live Outlook interview invitations."
+          }
+        ],
+        "autopilotEnabled": false,
+        "autopilotRuns": [],
+        "subscription": {
+          "planId": "career_executive",
+          "status": "canceled",
+          "trialDaysRemaining": 7,
+          "trialEndsAt": "2026-12-13T14:47:57.658Z",
+          "billingCycle": "annual",
+          "requiresShopifyOrBusinessAccount": false,
+          "cancelAnytime": true
+        },
+        "security": {
+          "encryptionAlgorithm": "AES-256-GCM",
+          "cvEncryptedAtRest": true,
+          "emailTokensEncryptedAtRest": true,
+          "strictOwnerAccessControl": true,
+          "duplicateSubmissionGuardActive": true,
+          "noQualificationFabricationPolicy": true,
+          "officialApiOrRedirectOnly": true,
+          "lastSecurityAuditAt": "2026-12-06T14:47:57.659Z"
+        },
+        "dailyAutomationSchedules": [
+          {
+            "id": "csched-daily-search",
+            "name": "Daily AI Job Discovery & Compatibility Scoring (07:30 UTC)",
+            "cadence": "Daily · 24h",
+            "enabled": true,
+            "orchestratorWorkflowId": "wf-template-g",
+            "lastRunAt": "2026-12-06T08:47:57.658Z"
+          },
+          {
+            "id": "csched-cv-tailor",
+            "name": "Auto-Prepare ATS CV & Cover Letter for Matches ≥ 90%",
+            "cadence": "On High-Match Discovery",
+            "enabled": true,
+            "orchestratorWorkflowId": "wf-template-g",
+            "lastRunAt": "2026-12-06T10:47:57.658Z"
+          },
+          {
+            "id": "csched-followup",
+            "name": "Recruiter Follow-Up & Interview Reminder Check",
+            "cadence": "Every 12 Hours",
+            "enabled": true,
+            "orchestratorWorkflowId": "wf-template-g",
+            "lastRunAt": "2026-12-06T12:47:57.658Z"
+          }
+        ],
+        "auditLog": [
+          {
+            "id": "caud-mxbyhhaz-d001",
+            "timestamp": "2026-12-06T14:47:57.659Z",
+            "actor": "Tariq Al-Mansoori",
+            "action": "CAREER_SUBSCRIPTION_CANCELED",
+            "target": "career_executive",
+            "detail": "Independent Career AI subscription canceled with zero lock-in."
+          },
+          {
+            "id": "caud-mxbyhhay-l0l7",
+            "timestamp": "2026-12-06T14:47:57.658Z",
+            "actor": "Tariq Al-Mansoori",
+            "action": "CAREER_TRIAL_ACTIVATED",
+            "target": "career_executive",
+            "detail": "Started independent 7-day free trial for career_executive (no Shopify or business account required)."
+          },
+          {
+            "id": "caud-init",
+            "timestamp": "2026-12-06T14:47:57.658Z",
+            "actor": "System",
+            "action": "CAREER_VAULT_INITIALIZED",
+            "target": "ws-career-sub-test",
+            "detail": "Qantara Career AI initialized with AES-256-GCM encrypted CV vault, duplicate application protection, and Central Workflow Orchestrator link."
+          }
+        ]
+      }
+    }
+  }
+}

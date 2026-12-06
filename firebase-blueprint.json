@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account record isolated by UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ar"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "activeWorkspaceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "preferredLanguage", "theme", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Multi-tenant business workspace isolating store, ads, inbox, and billing state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "storeDomain": { "type": "string", "maxLength": 180 },
+        "planTier": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "subscriptionStatus": { "type": "string", "enum": ["trialing", "active", "past_due", "canceled", "suspended"] },
+        "aiProvider": { "type": "string", "enum": ["auto", "gemini", "openai", "anthropic"] },
+        "aiMode": { "type": "string", "enum": ["manual", "hybrid", "automatic"] },
+        "aiMonthlyLimit": { "type": "number" },
+        "aiMonthlyUsed": { "type": "number" },
+        "shippingPolicy": { "type": "string", "maxLength": 2000 },
+        "returnPolicy": { "type": "string", "maxLength": 2000 },
+        "brandVoice": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "businessName", "storeDomain", "planTier", "subscriptionStatus", "aiProvider", "aiMode", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "RBAC team membership document keyed by member UID inside a workspace",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["business_owner", "store_manager", "marketing_manager", "support_agent", "read_only_analyst"] },
+        "status": { "type": "string", "enum": ["active", "invited", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "workspaceId", "email", "name", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Shopify-synced or workspace-managed e-commerce product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "price": { "type": "number" },
+        "cost": { "type": "number" },
+        "inventory": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "draft", "archived"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "workspaceId", "ownerId", "title", "sku", "price", "cost", "inventory", "status", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "AI advertising campaign enforcing mandatory human approval workflow",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "platform": { "type": "string", "enum": ["meta", "instagram", "snapchat", "multi"] },
+        "status": { "type": "string", "enum": ["draft", "ai_generated", "preview", "human_review", "approved", "scheduled", "live", "paused", "rejected"] },
+        "maxBudgetUsd": { "type": "number" },
+        "approvedBy": { "type": "string", "maxLength": 128 },
+        "headline": { "type": "string", "maxLength": 240 },
+        "caption": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "workspaceId", "ownerId", "name", "platform", "status", "maxBudgetUsd", "createdAt", "updatedAt"]
+    },
+    "Workflow": {
+      "title": "Workflow",
+      "description": "Marketing automation workflow with policy and consent guardrails",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "trigger": { "type": "string", "maxLength": 120 },
+        "channel": { "type": "string", "enum": ["whatsapp", "email", "instagram", "messenger", "webchat"] },
+        "enabled": { "type": "boolean" },
+        "requireHumanApproval": { "type": "boolean" },
+        "respectConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "workspaceId", "ownerId", "name", "trigger", "channel", "enabled", "requireHumanApproval", "respectConsent", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only security and approval audit log entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "target": { "type": "string", "maxLength": 180 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "workspaceId", "actorUid", "action", "target", "createdAt"]
+    },
+    "PlatformPlan": {
+      "title": "PlatformPlan",
+      "description": "Super-admin editable SaaS subscription tier configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["starter", "professional", "business"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "monthlyPriceUsd": { "type": "number" },
+        "annualPriceUsd": { "type": "number" },
+        "trialDays": { "type": "number" },
+        "aiMonthlyCredits": { "type": "number" },
+        "maxStores": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "monthlyPriceUsd", "annualPriceUsd", "trialDays", "aiMonthlyCredits", "maxStores", "enabled", "updatedAt"]
+    },
+    "CareerProfile": {
+      "title": "CareerProfile",
+      "description": "PII-isolated Qantara Career AI seeker profile and encrypted CV metadata owned strictly by UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "currentTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "yearsExperience": { "type": "number" },
+        "expectedSalaryMinUsd": { "type": "number" },
+        "expectedSalaryMaxUsd": { "type": "number" },
+        "preferredAiProvider": { "type": "string", "enum": ["auto", "gemini", "openai", "anthropic"] },
+        "subscriptionPlanId": { "type": "string", "enum": ["career_starter", "career_pro", "career_executive"] },
+        "subscriptionStatus": { "type": "string", "enum": ["trialing", "active", "canceled"] },
+        "encryptedCvSummary": { "type": "string", "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "currentTitle", "yearsExperience", "preferredAiProvider", "subscriptionPlanId", "subscriptionStatus", "createdAt", "updatedAt"]
+    },
+    "CareerApplication": {
+      "title": "CareerApplication",
+      "description": "Tracked job application enforcing deduplication, official HTTPS portal URLs, and mandatory user approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dedupeKey": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "platform": { "type": "string", "enum": ["linkedin", "indeed", "bayt", "gulftalent", "company_career_site"] },
+        "officialApplyUrl": { "type": "string", "maxLength": 500, "pattern": "^https://" },
+        "compatibilityScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["discovered", "shortlisted", "pending_approval", "ready_for_official_portal", "submitted", "interview", "rejected", "offer"] },
+        "userApproved": { "type": "boolean" },
+        "submissionMethod": { "type": "string", "enum": ["official_api", "prepared_portal_redirect", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "jobId", "dedupeKey", "jobTitle", "company", "location", "platform", "officialApplyUrl", "compatibilityScore", "status", "userApproved", "submissionMethod", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile isolated to owner or super admin"
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Multi-tenant business workspace root document"
+    },
+    "/workspaces/{workspaceId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "Workspace team members and RBAC roles"
+    },
+    "/workspaces/{workspaceId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Workspace product catalog synced from Shopify"
+    },
+    "/workspaces/{workspaceId}/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Advertising campaigns with human approval state transitions"
+    },
+    "/workspaces/{workspaceId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/Workflow" },
+      "description": "Marketing automation workflows"
+    },
+    "/workspaces/{workspaceId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only workspace audit trail"
+    },
+    "/platformPlans/{planId}": {
+      "schema": { "$ref": "#/entities/PlatformPlan" },
+      "description": "Publicly readable, super-admin writable SaaS pricing tiers"
+    },
+    "/careerProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/CareerProfile" },
+      "description": "Private Qantara Career AI profile isolated strictly to verified owner UID or super admin"
+    },
+    "/careerProfiles/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/CareerApplication" },
+      "description": "Owner-isolated Career AI job applications with mandatory user approval and HTTPS portal checks"
+    }
+  }
+}

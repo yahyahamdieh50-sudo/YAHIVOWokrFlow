@@ -1,0 +1,482 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny global catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSuperAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'yahyahamdieh50@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isWorkspaceOwner(workspaceId) {
+      return isVerified() &&
+        exists(/databases/$(database)/documents/workspaces/$(workspaceId)) &&
+        get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid;
+    }
+
+    function isActiveWorkspaceMember(workspaceId) {
+      return isVerified() && (
+        isWorkspaceOwner(workspaceId) || (
+          exists(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.status == 'active'
+        )
+      );
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'preferredLanguage', 'theme', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'preferredLanguage', 'theme', 'activeWorkspaceId', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && data.preferredLanguage in ['en', 'ar']
+        && data.theme in ['light', 'dark']
+        && (!('activeWorkspaceId' in data) || isValidId(data.activeWorkspaceId))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspace(data) {
+      return data.keys().hasAll(['id', 'ownerId', 'businessName', 'storeDomain', 'planTier', 'subscriptionStatus', 'aiProvider', 'aiMode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'businessName', 'storeDomain', 'planTier', 'subscriptionStatus', 'aiProvider', 'aiMode', 'aiMonthlyLimit', 'aiMonthlyUsed', 'shippingPolicy', 'returnPolicy', 'brandVoice', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 140
+        && data.storeDomain is string && data.storeDomain.size() <= 180
+        && data.planTier in ['starter', 'professional', 'business']
+        && data.subscriptionStatus in ['trialing', 'active', 'past_due', 'canceled', 'suspended']
+        && data.aiProvider in ['auto', 'gemini', 'openai', 'anthropic']
+        && data.aiMode in ['manual', 'hybrid', 'automatic']
+        && (!('aiMonthlyLimit' in data) || (data.aiMonthlyLimit is number && data.aiMonthlyLimit >= 0 && data.aiMonthlyLimit <= 1000000))
+        && (!('aiMonthlyUsed' in data) || (data.aiMonthlyUsed is number && data.aiMonthlyUsed >= 0 && data.aiMonthlyUsed <= 1000000))
+        && (!('shippingPolicy' in data) || (data.shippingPolicy is string && data.shippingPolicy.size() <= 2000))
+        && (!('returnPolicy' in data) || (data.returnPolicy is string && data.returnPolicy.size() <= 2000))
+        && (!('brandVoice' in data) || (data.brandVoice is string && data.brandVoice.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceMember(data) {
+      return data.keys().hasAll(['uid', 'workspaceId', 'email', 'name', 'role', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'workspaceId', 'email', 'name', 'role', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidId(data.workspaceId)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.role in ['business_owner', 'store_manager', 'marketing_manager', 'support_agent', 'read_only_analyst']
+        && data.status in ['active', 'invited', 'suspended']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'workspaceId', 'ownerId', 'title', 'sku', 'price', 'cost', 'inventory', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'workspaceId', 'ownerId', 'title', 'sku', 'price', 'cost', 'inventory', 'status', 'category', 'description', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.workspaceId)
+        && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 64
+        && data.price is number && data.price >= 0 && data.price <= 1000000
+        && data.cost is number && data.cost >= 0 && data.cost <= 1000000
+        && data.inventory is number && data.inventory >= 0 && data.inventory <= 1000000
+        && data.status in ['active', 'draft', 'archived']
+        && (!('category' in data) || (data.category is string && data.category.size() <= 80))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 3000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCampaign(data) {
+      return data.keys().hasAll(['id', 'workspaceId', 'ownerId', 'name', 'platform', 'status', 'maxBudgetUsd', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'workspaceId', 'ownerId', 'name', 'productId', 'platform', 'status', 'maxBudgetUsd', 'approvedBy', 'headline', 'caption', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.workspaceId)
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && (!('productId' in data) || (data.productId is string && data.productId.size() <= 128))
+        && data.platform in ['meta', 'instagram', 'snapchat', 'multi']
+        && data.status in ['draft', 'ai_generated', 'preview', 'human_review', 'approved', 'scheduled', 'live', 'paused', 'rejected']
+        && data.maxBudgetUsd is number && data.maxBudgetUsd >= 0 && data.maxBudgetUsd <= 1000000
+        && (!('approvedBy' in data) || isValidId(data.approvedBy))
+        && (!('headline' in data) || (data.headline is string && data.headline.size() <= 240))
+        && (!('caption' in data) || (data.caption is string && data.caption.size() <= 2000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkflow(data) {
+      return data.keys().hasAll(['id', 'workspaceId', 'ownerId', 'name', 'trigger', 'channel', 'enabled', 'requireHumanApproval', 'respectConsent', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'workspaceId', 'ownerId', 'name', 'trigger', 'channel', 'enabled', 'requireHumanApproval', 'respectConsent', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.workspaceId)
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.trigger is string && data.trigger.size() >= 1 && data.trigger.size() <= 120
+        && data.channel in ['whatsapp', 'email', 'instagram', 'messenger', 'webchat']
+        && data.enabled is bool
+        && data.requireHumanApproval is bool
+        && data.respectConsent is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'workspaceId', 'actorUid', 'action', 'target', 'createdAt'])
+        && data.keys().hasOnly(['id', 'workspaceId', 'actorUid', 'action', 'target', 'details', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.workspaceId)
+        && isValidId(data.actorUid)
+        && data.actorUid == request.auth.uid
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 120
+        && data.target is string && data.target.size() >= 1 && data.target.size() <= 180
+        && (!('details' in data) || (data.details is string && data.details.size() <= 1000))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPlatformPlan(data) {
+      return data.keys().hasAll(['id', 'name', 'monthlyPriceUsd', 'annualPriceUsd', 'trialDays', 'aiMonthlyCredits', 'maxStores', 'enabled', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'monthlyPriceUsd', 'annualPriceUsd', 'trialDays', 'aiMonthlyCredits', 'maxStores', 'enabled', 'updatedAt'])
+        && data.id in ['starter', 'professional', 'business']
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.monthlyPriceUsd is number && data.monthlyPriceUsd >= 0 && data.monthlyPriceUsd <= 10000
+        && data.annualPriceUsd is number && data.annualPriceUsd >= 0 && data.annualPriceUsd <= 100000
+        && data.trialDays is number && data.trialDays >= 0 && data.trialDays <= 60
+        && data.aiMonthlyCredits is number && data.aiMonthlyCredits >= 0 && data.aiMonthlyCredits <= 10000000
+        && data.maxStores is number && data.maxStores >= 1 && data.maxStores <= 100
+        && data.enabled is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCareerProfile(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'email', 'currentTitle', 'yearsExperience', 'preferredAiProvider', 'subscriptionPlanId', 'subscriptionStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'email', 'currentTitle', 'yearsExperience', 'expectedSalaryMinUsd', 'expectedSalaryMaxUsd', 'preferredAiProvider', 'subscriptionPlanId', 'subscriptionStatus', 'encryptedCvSummary', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && data.currentTitle is string && data.currentTitle.size() >= 1 && data.currentTitle.size() <= 140
+        && data.yearsExperience is number && data.yearsExperience >= 0 && data.yearsExperience <= 60
+        && (!('expectedSalaryMinUsd' in data) || (data.expectedSalaryMinUsd is number && data.expectedSalaryMinUsd >= 0 && data.expectedSalaryMinUsd <= 500000))
+        && (!('expectedSalaryMaxUsd' in data) || (data.expectedSalaryMaxUsd is number && data.expectedSalaryMaxUsd >= 0 && data.expectedSalaryMaxUsd <= 1000000))
+        && data.preferredAiProvider in ['auto', 'gemini', 'openai', 'anthropic']
+        && data.subscriptionPlanId in ['career_starter', 'career_pro', 'career_executive']
+        && data.subscriptionStatus in ['trialing', 'active', 'canceled']
+        && (!('encryptedCvSummary' in data) || (data.encryptedCvSummary is string && data.encryptedCvSummary.size() <= 12000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCareerApplication(data) {
+      return data.keys().hasAll(['id', 'ownerId', 'jobId', 'dedupeKey', 'jobTitle', 'company', 'location', 'platform', 'officialApplyUrl', 'compatibilityScore', 'status', 'userApproved', 'submissionMethod', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'jobId', 'dedupeKey', 'jobTitle', 'company', 'location', 'platform', 'officialApplyUrl', 'compatibilityScore', 'status', 'userApproved', 'submissionMethod', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.jobId is string && data.jobId.size() >= 1 && data.jobId.size() <= 128
+        && data.dedupeKey is string && data.dedupeKey.size() >= 1 && data.dedupeKey.size() <= 240
+        && data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 160
+        && data.company is string && data.company.size() >= 1 && data.company.size() <= 120
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 120
+        && data.platform in ['linkedin', 'indeed', 'bayt', 'gulftalent', 'company_career_site']
+        && data.officialApplyUrl is string && data.officialApplyUrl.size() >= 8 && data.officialApplyUrl.size() <= 500 && data.officialApplyUrl.matches('^https://.*$')
+        && data.compatibilityScore is number && data.compatibilityScore >= 0 && data.compatibilityScore <= 100
+        && data.status in ['discovered', 'shortlisted', 'pending_approval', 'ready_for_official_portal', 'submitted', 'interview', 'rejected', 'offer']
+        && data.userApproved is bool
+        && data.submissionMethod in ['official_api', 'prepared_portal_redirect', 'pending']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Bootstrapped admin registry (super admin only)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isSuperAdmin() || (isVerified() && request.auth.uid == adminId));
+      allow list, create, update, delete: if isSuperAdmin();
+    }
+
+    // Private User Profiles (PII isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && ((isVerified() && request.auth.uid == userId) || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create: if isVerified() && isValidId(userId) && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) && (
+        isSuperAdmin() || (
+          request.auth.uid == userId
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'theme', 'activeWorkspaceId', 'updatedAt'])
+        )
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // Publicly readable pricing tiers, Super Admin editable
+    match /platformPlans/{planId} {
+      allow get: if isValidId(planId);
+      allow list: if true;
+      allow create, update: if isSuperAdmin() && isValidId(planId)
+        && isValidPlatformPlan(incoming())
+        && incoming().id == planId
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Multi-tenant Workspaces
+    match /workspaces/{workspaceId} {
+      allow get: if isValidId(workspaceId) && (isSuperAdmin() || isActiveWorkspaceMember(workspaceId));
+      allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isSuperAdmin());
+      allow create: if isVerified() && isValidId(workspaceId)
+        && isValidWorkspace(incoming())
+        && incoming().id == workspaceId
+        && incoming().ownerId == request.auth.uid
+        && incoming().subscriptionStatus == 'trialing'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(workspaceId) && isValidWorkspace(incoming()) && (
+        isSuperAdmin() || (
+          existing().ownerId == request.auth.uid
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['businessName', 'storeDomain', 'aiProvider', 'aiMode', 'shippingPolicy', 'returnPolicy', 'brandVoice', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(workspaceId) && (isSuperAdmin() || isWorkspaceOwner(workspaceId));
+
+      match /members/{memberId} {
+        allow get: if isValidId(workspaceId) && isValidId(memberId) && (isSuperAdmin() || isActiveWorkspaceMember(workspaceId));
+        allow list: if isVerified() && (resource.data.uid == request.auth.uid || isSuperAdmin());
+        allow create: if isVerified() && isValidId(workspaceId) && isValidId(memberId)
+          && isValidWorkspaceMember(incoming())
+          && incoming().workspaceId == workspaceId
+          && incoming().uid == memberId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isSuperAdmin() || isWorkspaceOwner(workspaceId));
+        allow update: if isVerified() && isValidId(workspaceId) && isValidId(memberId)
+          && isValidWorkspaceMember(incoming())
+          && (
+            isSuperAdmin() || (
+              isWorkspaceOwner(workspaceId)
+              && incoming().uid == existing().uid
+              && incoming().workspaceId == existing().workspaceId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'status', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(workspaceId) && isValidId(memberId) && (isSuperAdmin() || isWorkspaceOwner(workspaceId));
+      }
+
+      match /products/{productId} {
+        allow get: if isValidId(workspaceId) && isValidId(productId) && (isSuperAdmin() || isActiveWorkspaceMember(workspaceId));
+        allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isSuperAdmin());
+        allow create: if isVerified() && isValidId(workspaceId) && isValidId(productId)
+          && isValidProduct(incoming())
+          && incoming().id == productId
+          && incoming().workspaceId == workspaceId
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isActiveWorkspaceMember(workspaceId);
+        allow update: if isVerified() && isValidId(workspaceId) && isValidId(productId)
+          && isValidProduct(incoming())
+          && (
+            isSuperAdmin() || (
+              isActiveWorkspaceMember(workspaceId)
+              && incoming().id == existing().id
+              && incoming().workspaceId == existing().workspaceId
+              && incoming().ownerId == existing().ownerId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'sku', 'price', 'cost', 'inventory', 'status', 'category', 'description', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(workspaceId) && isValidId(productId) && (isSuperAdmin() || isWorkspaceOwner(workspaceId));
+      }
+
+      match /campaigns/{campaignId} {
+        allow get: if isValidId(workspaceId) && isValidId(campaignId) && (isSuperAdmin() || isActiveWorkspaceMember(workspaceId));
+        allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isSuperAdmin());
+        allow create: if isVerified() && isValidId(workspaceId) && isValidId(campaignId)
+          && isValidCampaign(incoming())
+          && incoming().id == campaignId
+          && incoming().workspaceId == workspaceId
+          && incoming().ownerId == request.auth.uid
+          && incoming().status in ['draft', 'ai_generated']
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isActiveWorkspaceMember(workspaceId);
+        allow update: if isVerified() && isValidId(workspaceId) && isValidId(campaignId)
+          && isValidCampaign(incoming())
+          && (
+            isSuperAdmin() || (
+              isActiveWorkspaceMember(workspaceId)
+              && existing().status != 'rejected'
+              && incoming().id == existing().id
+              && incoming().workspaceId == existing().workspaceId
+              && incoming().ownerId == existing().ownerId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && (
+                // Action: Edit draft/preview content
+                (incoming().status in ['draft', 'ai_generated', 'preview', 'human_review']
+                  && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'headline', 'caption', 'maxBudgetUsd', 'platform', 'status', 'updatedAt'])) ||
+                // Action: Explicit Human Approval or Rejection
+                (incoming().status in ['approved', 'scheduled', 'paused', 'rejected']
+                  && ('approvedBy' in incoming())
+                  && incoming().approvedBy == request.auth.uid
+                  && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'approvedBy', 'maxBudgetUsd', 'updatedAt']))
+              )
+            )
+          );
+        allow delete: if isValidId(workspaceId) && isValidId(campaignId) && (isSuperAdmin() || isWorkspaceOwner(workspaceId));
+      }
+
+      match /workflows/{workflowId} {
+        allow get: if isValidId(workspaceId) && isValidId(workflowId) && (isSuperAdmin() || isActiveWorkspaceMember(workspaceId));
+        allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isSuperAdmin());
+        allow create: if isVerified() && isValidId(workspaceId) && isValidId(workflowId)
+          && isValidWorkflow(incoming())
+          && incoming().id == workflowId
+          && incoming().workspaceId == workspaceId
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isActiveWorkspaceMember(workspaceId);
+        allow update: if isVerified() && isValidId(workspaceId) && isValidId(workflowId)
+          && isValidWorkflow(incoming())
+          && (
+            isSuperAdmin() || (
+              isActiveWorkspaceMember(workspaceId)
+              && incoming().id == existing().id
+              && incoming().workspaceId == existing().workspaceId
+              && incoming().ownerId == existing().ownerId
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'trigger', 'channel', 'enabled', 'requireHumanApproval', 'respectConsent', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(workspaceId) && isValidId(workflowId) && (isSuperAdmin() || isWorkspaceOwner(workspaceId));
+      }
+
+      match /auditLogs/{logId} {
+        allow get: if isValidId(workspaceId) && isValidId(logId) && (isSuperAdmin() || isActiveWorkspaceMember(workspaceId));
+        allow list: if isVerified() && (resource.data.actorUid == request.auth.uid || isSuperAdmin());
+        allow create: if isVerified() && isValidId(workspaceId) && isValidId(logId)
+          && isValidAuditLog(incoming())
+          && incoming().id == logId
+          && incoming().workspaceId == workspaceId
+          && incoming().createdAt == request.time
+          && isActiveWorkspaceMember(workspaceId);
+        allow update, delete: if false;
+      }
+    }
+
+    // Qantara Career AI — Owner-Isolated Private Profiles & Applications (PII Protected)
+    match /careerProfiles/{userId} {
+      allow get: if isValidId(userId) && ((isVerified() && request.auth.uid == userId) || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create: if isVerified() && isValidId(userId) && request.auth.uid == userId
+        && isValidCareerProfile(incoming())
+        && incoming().uid == userId
+        && incoming().subscriptionStatus == 'trialing'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && isValidCareerProfile(incoming()) && (
+        isSuperAdmin() || (
+          request.auth.uid == userId
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName',
+            'currentTitle',
+            'yearsExperience',
+            'expectedSalaryMinUsd',
+            'expectedSalaryMaxUsd',
+            'preferredAiProvider',
+            'subscriptionPlanId',
+            'subscriptionStatus',
+            'encryptedCvSummary',
+            'updatedAt'
+          ])
+        )
+      );
+      allow delete: if isValidId(userId) && ((isVerified() && request.auth.uid == userId) || isSuperAdmin());
+
+      match /applications/{applicationId} {
+        allow get: if isValidId(userId) && isValidId(applicationId)
+          && ((isVerified() && request.auth.uid == userId) || isSuperAdmin());
+        allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isSuperAdmin());
+        allow create: if isVerified() && isValidId(userId) && isValidId(applicationId)
+          && request.auth.uid == userId
+          && isValidCareerApplication(incoming())
+          && incoming().id == applicationId
+          && incoming().ownerId == userId
+          && incoming().status in ['discovered', 'shortlisted', 'pending_approval']
+          && incoming().userApproved == false
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/careerProfiles/$(userId));
+        allow update: if isVerified() && isValidId(userId) && isValidId(applicationId)
+          && isValidCareerApplication(incoming())
+          && (
+            isSuperAdmin() || (
+              request.auth.uid == userId
+              && exists(/databases/$(database)/documents/careerProfiles/$(userId))
+              && incoming().id == existing().id
+              && incoming().ownerId == existing().ownerId
+              && incoming().jobId == existing().jobId
+              && incoming().dedupeKey == existing().dedupeKey
+              && incoming().createdAt == existing().createdAt
+              && incoming().updatedAt == request.time
+              && (
+                // Action: Explicit User Approval & Official Portal / API Handoff
+                (incoming().userApproved == true
+                  && incoming().status in ['ready_for_official_portal', 'submitted']
+                  && incoming().diff(existing()).affectedKeys().hasOnly(['userApproved', 'status', 'submissionMethod', 'updatedAt'])) ||
+                // Action: Application Status Tracking (Submitted, Interview, Rejected, Offer)
+                (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+              )
+            )
+          );
+        allow delete: if isValidId(userId) && isValidId(applicationId)
+          && ((isVerified() && request.auth.uid == userId) || isSuperAdmin());
+      }
+    }
+  }
+}

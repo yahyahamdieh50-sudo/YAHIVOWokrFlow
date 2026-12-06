@@ -1,0 +1,4486 @@
+{
+  "workspaces": {
+    "ws-yahivo-demo": {
+      "workspaceId": "ws-yahivo-demo",
+      "storeName": "Yahivo",
+      "storeDomain": "www.yahivo.com",
+      "planTier": "professional",
+      "autopilotActive": false,
+      "autopilotMode": "smart_autopilot",
+      "emergencyStopped": false,
+      "emergencyStoppedAt": null,
+      "schedulerLastTickAt": null,
+      "agents": [
+        {
+          "id": "supervisor",
+          "name": "AI Supervisor Agent",
+          "roleTitle": "Central Orchestrator & Conflict Resolver",
+          "description": "Coordinates all specialized agents, routes models by complexity, prevents duplicate actions, resolves conflicts, escalates sensitive decisions, and builds daily executive summaries.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-carbon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 42,
+          "tokensUsed": 68400,
+          "costUsd": 0.142,
+          "lastRunAt": "2026-12-06T14:29:57.860Z",
+          "lastSummary": "All 8 agents healthy; 3 high-priority items queued in Approval Center.",
+          "capabilities": [
+            "Objective decomposition",
+            "Multi-agent dispatch",
+            "Duplicate action prevention",
+            "Conflict detection",
+            "Executive daily summaries"
+          ]
+        },
+        {
+          "id": "customer_service",
+          "name": "AI Customer Service Agent",
+          "roleTitle": "Omnichannel Support (AR / EN)",
+          "description": "Responds to WhatsApp, Instagram, Messenger, and web chat using real Shopify catalog info, verifies customer identity before order lookup, tracks shipments, and escalates complex cases.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-3.1-flash-lite",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 128,
+          "tokensUsed": 144200,
+          "costUsd": 0.089,
+          "lastRunAt": "2026-12-06T14:41:57.860Z",
+          "lastSummary": "Resolved sizing & availability questions in Arabic and English; 1 refund request escalated.",
+          "capabilities": [
+            "WhatsApp / IG / Messenger / Web Chat",
+            "Real Shopify inventory lookup",
+            "Order verification guard",
+            "Arabic & English fluency",
+            "Human handoff escalation"
+          ]
+        },
+        {
+          "id": "sales",
+          "name": "AI Sales Agent",
+          "roleTitle": "Conversion & Cart Recovery Specialist",
+          "description": "Turns inquiries into orders, recommends complementary products, creates personalized checkout links, recovers consented abandoned carts, and applies authorized discounts only.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-neon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 64,
+          "tokensUsed": 91500,
+          "costUsd": 0.118,
+          "lastRunAt": "2026-12-06T14:22:57.860Z",
+          "lastSummary": "Generated 9 personalized checkout links and prepared 1 consent-verified cart recovery draft.",
+          "capabilities": [
+            "Product matching & upsells",
+            "Personalized shopping links",
+            "Consent-verified cart recovery",
+            "Authorized discount guardrails",
+            "AI-assisted revenue attribution"
+          ]
+        },
+        {
+          "id": "order_management",
+          "name": "AI Order Management Agent",
+          "roleTitle": "Order Verification & Fulfillment Ops",
+          "description": "Monitors Shopify orders, checks payment and variant availability, builds picking & packing lists, routes orders to warehouse or Tapstitch POD, and spots delayed orders.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-3.1-flash-lite",
+          "autoSelectByComplexity": false,
+          "tasksCompleted": 53,
+          "tokensUsed": 52300,
+          "costUsd": 0.036,
+          "lastRunAt": "2026-12-06T14:35:57.860Z",
+          "lastSummary": "Prepared picking sheets for 2 paid orders; flagged 1 variant awaiting supplier confirmation.",
+          "capabilities": [
+            "Payment & stock verification",
+            "Picking & packing list generation",
+            "Warehouse & Tapstitch routing",
+            "Delayed order anomaly detection",
+            "Verified Shopify fulfillment sync"
+          ]
+        },
+        {
+          "id": "delivery",
+          "name": "AI Delivery Agent",
+          "roleTitle": "Shipping, Tracking & POD Logistics",
+          "description": "Connects with official carrier APIs and print-on-demand suppliers (including Tapstitch), retrieves tracking codes, notifies customers, and escalates delayed or failed deliveries.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": false,
+          "tasksCompleted": 37,
+          "tokensUsed": 38900,
+          "costUsd": 0.022,
+          "lastRunAt": "2026-12-06T14:13:57.860Z",
+          "lastSummary": "Monitoring 4 active shipments; 1 customs delay flagged for customer notification.",
+          "capabilities": [
+            "Official carrier & Tapstitch POD APIs",
+            "Label & shipment dispatch",
+            "Tracking sync to Shopify",
+            "Delay & return escalation",
+            "Shipping cost monitoring"
+          ]
+        },
+        {
+          "id": "marketing",
+          "name": "AI Marketing Agent",
+          "roleTitle": "Growth Strategy & Content Calendar",
+          "description": "Analyzes store demand, spots high-potential SKUs, researches live market trends with Google Search grounding, builds promotional strategies and weekly social content calendars.",
+          "enabled": true,
+          "status": "idle",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-4-neon",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 19,
+          "tokensUsed": 44800,
+          "costUsd": 0.041,
+          "lastRunAt": "2026-12-06T13:17:57.860Z",
+          "lastSummary": "Drafted Q4 luxury leather accessories content calendar with Search-grounded GCC trends.",
+          "capabilities": [
+            "High-potential SKU detection",
+            "Google Search trend grounding",
+            "Target audience segmentation",
+            "Social media content calendars",
+            "Campaign timing optimization"
+          ]
+        },
+        {
+          "id": "advertising",
+          "name": "AI Advertising Agent",
+          "roleTitle": "Creative Studio & Paid Media Buyer",
+          "description": "Generates ad images (Nano Banana) and video ads (Omni Flash), writes Meta/Instagram/Snapchat A/B variations, recommends budgets, and requires explicit human approval before any spend.",
+          "enabled": true,
+          "status": "awaiting_approval",
+          "provider": "gemini",
+          "model": "gemini-4-neon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 24,
+          "tokensUsed": 76200,
+          "costUsd": 0.195,
+          "lastRunAt": "2026-12-06T14:07:57.860Z",
+          "lastSummary": "Prepared 2 Meta/Snapchat A/B campaign drafts awaiting approval before publishing.",
+          "capabilities": [
+            "AI ad images & video generation",
+            "Meta, Instagram & Snapchat copy",
+            "Multi-variant A/B testing",
+            "Mandatory approval gate",
+            "ROAS & CPA monitoring"
+          ]
+        },
+        {
+          "id": "finance_analytics",
+          "name": "AI Finance & Analytics Agent",
+          "roleTitle": "Profitability, CAC & Executive Reports",
+          "description": "Tracks verified vs estimated profit, audits ad spend and CAC, detects unprofitable campaigns, and produces daily/weekly/monthly profitability recommendations.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-carbon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 31,
+          "tokensUsed": 61100,
+          "costUsd": 0.112,
+          "lastRunAt": "2026-12-06T13:57:57.860Z",
+          "lastSummary": "Flagged 1 ad set with rising CPA and separated verified revenue from estimated margin.",
+          "capabilities": [
+            "Verified vs estimated profitability",
+            "Unprofitable ad detection",
+            "CAC & ROAS telemetry",
+            "Daily/Weekly/Monthly reports",
+            "Margin improvement actions"
+          ]
+        },
+        {
+          "id": "career_ai",
+          "name": "Qantara Career AI Agent",
+          "roleTitle": "Job Search, ATS CV Tailoring & Interview Coach",
+          "description": "Searches supported recruitment platforms, calculates honest CV compatibility scores, tailors ATS CVs without inventing qualifications, drafts cover letters, pauses for User Approval, tracks Gmail/Outlook recruiter replies, and generates technical & HR interview preparation.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-4-neon",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 15,
+          "tokensUsed": 24600,
+          "costUsd": 0.031,
+          "lastRunAt": "2026-12-06T14:25:57.860Z",
+          "lastSummary": "Ranked 5 UAE engineering vacancies (up to 96% compatibility) and enforced User Approval before submission.",
+          "capabilities": [
+            "LinkedIn, Indeed, Bayt, GulfTalent & company portal search",
+            "Smart compatibility scoring & gap detection",
+            "Truthful ATS CV customization (zero fabrication)",
+            "Personalized cover letters & interview prep",
+            "Mandatory user approval & official portal redirect"
+          ]
+        }
+      ],
+      "modelManagement": {
+        "defaultProvider": "gemini",
+        "complexityAutoRouting": true,
+        "dailySpendLimitUsd": 15,
+        "monthlySpendLimitUsd": 250,
+        "dailySpendUsd": 0.786,
+        "monthlySpendUsd": 14.82,
+        "totalTokensUsed": 602000
+      },
+      "workflows": [
+        {
+          "id": "wf-template-a",
+          "name": "Workflow A: Customer Inquiry to Sale",
+          "description": "Customer sends a message → AI understands inquiry → Shopify product search → AI recommends product & link → Order monitored → Consented follow-up.",
+          "templateKey": "A",
+          "enabled": true,
+          "triggerType": "message.received",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.860Z",
+          "updatedAt": "2026-12-06T14:47:57.860Z",
+          "lastRunAt": "2026-12-06T14:33:57.860Z",
+          "runsCount": 18,
+          "successCount": 17,
+          "failureCount": 1,
+          "nodes": [
+            {
+              "id": "a-1",
+              "label": "Incoming Customer Message",
+              "category": "trigger",
+              "actionType": "omnichannel_message_received",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "channels": "WhatsApp, Instagram, Messenger, Web Chat"
+              }
+            },
+            {
+              "id": "a-2",
+              "label": "AI Customer Service Understands Intent",
+              "category": "ai_agent",
+              "actionType": "analyze_customer_inquiry",
+              "agentId": "customer_service",
+              "requiresIntegration": "gemini",
+              "x": 310,
+              "y": 120,
+              "config": {
+                "languages": "AR, EN",
+                "verifyOrderIdentity": true
+              }
+            },
+            {
+              "id": "a-3",
+              "label": "Shopify Live Product Search",
+              "category": "shopify",
+              "actionType": "search_shopify_catalog",
+              "requiresIntegration": "shopify",
+              "x": 560,
+              "y": 120,
+              "config": {
+                "includeInventory": true,
+                "includeVariants": true
+              }
+            },
+            {
+              "id": "a-4",
+              "label": "AI Sales Recommends & Links",
+              "category": "ai_agent",
+              "actionType": "generate_product_recommendation",
+              "agentId": "sales",
+              "requiresIntegration": "gemini",
+              "x": 810,
+              "y": 120,
+              "config": {
+                "includeComplementarySku": true,
+                "maxDiscountPct": 10
+              }
+            },
+            {
+              "id": "a-5",
+              "label": "Send Authorized Reply & Link",
+              "category": "whatsapp",
+              "actionType": "send_channel_reply",
+              "requiresIntegration": "whatsapp",
+              "x": 1060,
+              "y": 60,
+              "config": {
+                "respect24hWindow": true
+              }
+            },
+            {
+              "id": "a-6",
+              "label": "Monitor Conversion & Follow-Up",
+              "category": "delay",
+              "actionType": "follow_up_window",
+              "delaySeconds": 14400,
+              "x": 1060,
+              "y": 210,
+              "config": {
+                "onlyIfPermitted": true,
+                "maxFollowUps": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ae-1",
+              "source": "a-1",
+              "target": "a-2"
+            },
+            {
+              "id": "ae-2",
+              "source": "a-2",
+              "target": "a-3"
+            },
+            {
+              "id": "ae-3",
+              "source": "a-3",
+              "target": "a-4"
+            },
+            {
+              "id": "ae-4",
+              "source": "a-4",
+              "target": "a-5",
+              "label": "reply"
+            },
+            {
+              "id": "ae-5",
+              "source": "a-4",
+              "target": "a-6",
+              "label": "parallel"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.860Z",
+              "note": "Initial template",
+              "nodeCount": 6,
+              "edgeCount": 5,
+              "nodes": [
+                {
+                  "id": "a-1",
+                  "label": "Incoming Customer Message",
+                  "category": "trigger",
+                  "actionType": "omnichannel_message_received",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "channels": "WhatsApp, Instagram, Messenger, Web Chat"
+                  }
+                },
+                {
+                  "id": "a-2",
+                  "label": "AI Customer Service Understands Intent",
+                  "category": "ai_agent",
+                  "actionType": "analyze_customer_inquiry",
+                  "agentId": "customer_service",
+                  "requiresIntegration": "gemini",
+                  "x": 310,
+                  "y": 120,
+                  "config": {
+                    "languages": "AR, EN",
+                    "verifyOrderIdentity": true
+                  }
+                },
+                {
+                  "id": "a-3",
+                  "label": "Shopify Live Product Search",
+                  "category": "shopify",
+                  "actionType": "search_shopify_catalog",
+                  "requiresIntegration": "shopify",
+                  "x": 560,
+                  "y": 120,
+                  "config": {
+                    "includeInventory": true,
+                    "includeVariants": true
+                  }
+                },
+                {
+                  "id": "a-4",
+                  "label": "AI Sales Recommends & Links",
+                  "category": "ai_agent",
+                  "actionType": "generate_product_recommendation",
+                  "agentId": "sales",
+                  "requiresIntegration": "gemini",
+                  "x": 810,
+                  "y": 120,
+                  "config": {
+                    "includeComplementarySku": true,
+                    "maxDiscountPct": 10
+                  }
+                },
+                {
+                  "id": "a-5",
+                  "label": "Send Authorized Reply & Link",
+                  "category": "whatsapp",
+                  "actionType": "send_channel_reply",
+                  "requiresIntegration": "whatsapp",
+                  "x": 1060,
+                  "y": 60,
+                  "config": {
+                    "respect24hWindow": true
+                  }
+                },
+                {
+                  "id": "a-6",
+                  "label": "Monitor Conversion & Follow-Up",
+                  "category": "delay",
+                  "actionType": "follow_up_window",
+                  "delaySeconds": 14400,
+                  "x": 1060,
+                  "y": 210,
+                  "config": {
+                    "onlyIfPermitted": true,
+                    "maxFollowUps": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ae-1",
+                  "source": "a-1",
+                  "target": "a-2"
+                },
+                {
+                  "id": "ae-2",
+                  "source": "a-2",
+                  "target": "a-3"
+                },
+                {
+                  "id": "ae-3",
+                  "source": "a-3",
+                  "target": "a-4"
+                },
+                {
+                  "id": "ae-4",
+                  "source": "a-4",
+                  "target": "a-5",
+                  "label": "reply"
+                },
+                {
+                  "id": "ae-5",
+                  "source": "a-4",
+                  "target": "a-6",
+                  "label": "parallel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-b",
+          "name": "Workflow B: Order to Delivery",
+          "description": "New Shopify order → Payment & inventory check → Picking list → Assign warehouse or Tapstitch POD → Arrange shipment → Sync tracking → Notify customer.",
+          "templateKey": "B",
+          "enabled": true,
+          "triggerType": "shopify.order.created",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": false,
+          "maxRetries": 3,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.860Z",
+          "updatedAt": "2026-12-06T14:47:57.860Z",
+          "lastRunAt": "2026-12-06T14:19:57.860Z",
+          "runsCount": 11,
+          "successCount": 10,
+          "failureCount": 1,
+          "nodes": [
+            {
+              "id": "b-1",
+              "label": "New Shopify Order",
+              "category": "trigger",
+              "actionType": "shopify_order_created",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "topic": "orders/create"
+              }
+            },
+            {
+              "id": "b-2",
+              "label": "Verify Payment & Inventory",
+              "category": "condition",
+              "actionType": "verify_payment_and_stock",
+              "x": 300,
+              "y": 120,
+              "config": {
+                "requirePaid": true,
+                "requireStockAvailable": true
+              }
+            },
+            {
+              "id": "b-3",
+              "label": "Order Agent: Picking & Packing List",
+              "category": "ai_agent",
+              "actionType": "generate_picking_packing_list",
+              "agentId": "order_management",
+              "requiresIntegration": "gemini",
+              "x": 540,
+              "y": 80,
+              "config": {
+                "assignSupplier": "Warehouse or Tapstitch POD"
+              }
+            },
+            {
+              "id": "b-4",
+              "label": "Route Order via Shopify (Native Tapstitch POD)",
+              "category": "shipping_fulfillment",
+              "actionType": "submit_fulfillment_and_label",
+              "requiresIntegration": "shopify",
+              "x": 790,
+              "y": 80,
+              "config": {
+                "supplierAdapter": "shopify_native_tapstitch",
+                "fetchTracking": true
+              }
+            },
+            {
+              "id": "b-5",
+              "label": "Update Shopify & Notify Customer",
+              "category": "shopify",
+              "actionType": "sync_tracking_and_notify",
+              "requiresIntegration": "shopify",
+              "x": 1040,
+              "y": 80,
+              "config": {
+                "notifyAuthorizedChannel": true
+              }
+            },
+            {
+              "id": "b-6",
+              "label": "Escalate Unpaid / Out-of-Stock",
+              "category": "notification",
+              "actionType": "notify_ops_exception",
+              "x": 540,
+              "y": 230,
+              "config": {
+                "channel": "Owner & Ops Team"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "be-1",
+              "source": "b-1",
+              "target": "b-2"
+            },
+            {
+              "id": "be-2",
+              "source": "b-2",
+              "target": "b-3",
+              "label": "true"
+            },
+            {
+              "id": "be-3",
+              "source": "b-2",
+              "target": "b-6",
+              "label": "false"
+            },
+            {
+              "id": "be-4",
+              "source": "b-3",
+              "target": "b-4"
+            },
+            {
+              "id": "be-5",
+              "source": "b-4",
+              "target": "b-5"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.860Z",
+              "note": "Initial template",
+              "nodeCount": 6,
+              "edgeCount": 5,
+              "nodes": [
+                {
+                  "id": "b-1",
+                  "label": "New Shopify Order",
+                  "category": "trigger",
+                  "actionType": "shopify_order_created",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "topic": "orders/create"
+                  }
+                },
+                {
+                  "id": "b-2",
+                  "label": "Verify Payment & Inventory",
+                  "category": "condition",
+                  "actionType": "verify_payment_and_stock",
+                  "x": 300,
+                  "y": 120,
+                  "config": {
+                    "requirePaid": true,
+                    "requireStockAvailable": true
+                  }
+                },
+                {
+                  "id": "b-3",
+                  "label": "Order Agent: Picking & Packing List",
+                  "category": "ai_agent",
+                  "actionType": "generate_picking_packing_list",
+                  "agentId": "order_management",
+                  "requiresIntegration": "gemini",
+                  "x": 540,
+                  "y": 80,
+                  "config": {
+                    "assignSupplier": "Warehouse or Tapstitch POD"
+                  }
+                },
+                {
+                  "id": "b-4",
+                  "label": "Route Order via Shopify (Native Tapstitch POD)",
+                  "category": "shipping_fulfillment",
+                  "actionType": "submit_fulfillment_and_label",
+                  "requiresIntegration": "shopify",
+                  "x": 790,
+                  "y": 80,
+                  "config": {
+                    "supplierAdapter": "shopify_native_tapstitch",
+                    "fetchTracking": true
+                  }
+                },
+                {
+                  "id": "b-5",
+                  "label": "Update Shopify & Notify Customer",
+                  "category": "shopify",
+                  "actionType": "sync_tracking_and_notify",
+                  "requiresIntegration": "shopify",
+                  "x": 1040,
+                  "y": 80,
+                  "config": {
+                    "notifyAuthorizedChannel": true
+                  }
+                },
+                {
+                  "id": "b-6",
+                  "label": "Escalate Unpaid / Out-of-Stock",
+                  "category": "notification",
+                  "actionType": "notify_ops_exception",
+                  "x": 540,
+                  "y": 230,
+                  "config": {
+                    "channel": "Owner & Ops Team"
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "be-1",
+                  "source": "b-1",
+                  "target": "b-2"
+                },
+                {
+                  "id": "be-2",
+                  "source": "b-2",
+                  "target": "b-3",
+                  "label": "true"
+                },
+                {
+                  "id": "be-3",
+                  "source": "b-2",
+                  "target": "b-6",
+                  "label": "false"
+                },
+                {
+                  "id": "be-4",
+                  "source": "b-3",
+                  "target": "b-4"
+                },
+                {
+                  "id": "be-5",
+                  "source": "b-4",
+                  "target": "b-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-c",
+          "name": "Workflow C: AI Advertising Campaign",
+          "description": "Analyze Shopify sales → Select high-margin SKUs → Generate images, video scripts & captions → Request human approval → Publish to Meta/Snapchat → Monitor ROAS.",
+          "templateKey": "C",
+          "enabled": true,
+          "triggerType": "manual_or_weekly",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.860Z",
+          "updatedAt": "2026-12-06T14:47:57.860Z",
+          "lastRunAt": "2026-12-06T14:02:57.860Z",
+          "runsCount": 6,
+          "successCount": 6,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "c-1",
+              "label": "Analyze Shopify Sales Leaders",
+              "category": "shopify",
+              "actionType": "analyze_top_products",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "lookbackDays": 30
+              }
+            },
+            {
+              "id": "c-2",
+              "label": "AI Advertising Strategy & Creatives",
+              "category": "ai_agent",
+              "actionType": "generate_ad_creatives_and_copy",
+              "agentId": "advertising",
+              "requiresIntegration": "gemini",
+              "x": 310,
+              "y": 120,
+              "config": {
+                "generateImage": true,
+                "generateVideoScript": true,
+                "abVariants": 3
+              }
+            },
+            {
+              "id": "c-3",
+              "label": "Mandatory Human Approval Gate",
+              "category": "human_approval",
+              "actionType": "approve_ad_campaign_spend",
+              "requiresApproval": true,
+              "approvalCategory": "ad_campaign",
+              "x": 560,
+              "y": 120,
+              "config": {
+                "requireExplicitBudgetSignoff": true,
+                "estimatedBudgetUsd": 450
+              }
+            },
+            {
+              "id": "c-4",
+              "label": "Publish to Meta Ads Manager",
+              "category": "meta_ads",
+              "actionType": "publish_meta_campaign",
+              "requiresIntegration": "meta_ads",
+              "requiresApproval": true,
+              "approvalCategory": "ad_campaign",
+              "x": 820,
+              "y": 55,
+              "config": {
+                "initialStatus": "PAUSED"
+              }
+            },
+            {
+              "id": "c-5",
+              "label": "Publish to Snapchat Ads",
+              "category": "snapchat_ads",
+              "actionType": "publish_snapchat_campaign",
+              "requiresIntegration": "snapchat",
+              "requiresApproval": true,
+              "approvalCategory": "ad_campaign",
+              "x": 820,
+              "y": 195,
+              "config": {
+                "initialStatus": "PAUSED"
+              }
+            },
+            {
+              "id": "c-6",
+              "label": "Monitor ROAS & Recommend Optimizations",
+              "category": "ai_agent",
+              "actionType": "monitor_campaign_roas",
+              "agentId": "finance_analytics",
+              "requiresIntegration": "gemini",
+              "x": 1080,
+              "y": 120,
+              "config": {
+                "alertBelowRoas": 2
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ce-1",
+              "source": "c-1",
+              "target": "c-2"
+            },
+            {
+              "id": "ce-2",
+              "source": "c-2",
+              "target": "c-3"
+            },
+            {
+              "id": "ce-3",
+              "source": "c-3",
+              "target": "c-4",
+              "label": "approved"
+            },
+            {
+              "id": "ce-4",
+              "source": "c-3",
+              "target": "c-5",
+              "label": "parallel"
+            },
+            {
+              "id": "ce-5",
+              "source": "c-4",
+              "target": "c-6"
+            },
+            {
+              "id": "ce-6",
+              "source": "c-5",
+              "target": "c-6"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.860Z",
+              "note": "Initial template",
+              "nodeCount": 6,
+              "edgeCount": 6,
+              "nodes": [
+                {
+                  "id": "c-1",
+                  "label": "Analyze Shopify Sales Leaders",
+                  "category": "shopify",
+                  "actionType": "analyze_top_products",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "lookbackDays": 30
+                  }
+                },
+                {
+                  "id": "c-2",
+                  "label": "AI Advertising Strategy & Creatives",
+                  "category": "ai_agent",
+                  "actionType": "generate_ad_creatives_and_copy",
+                  "agentId": "advertising",
+                  "requiresIntegration": "gemini",
+                  "x": 310,
+                  "y": 120,
+                  "config": {
+                    "generateImage": true,
+                    "generateVideoScript": true,
+                    "abVariants": 3
+                  }
+                },
+                {
+                  "id": "c-3",
+                  "label": "Mandatory Human Approval Gate",
+                  "category": "human_approval",
+                  "actionType": "approve_ad_campaign_spend",
+                  "requiresApproval": true,
+                  "approvalCategory": "ad_campaign",
+                  "x": 560,
+                  "y": 120,
+                  "config": {
+                    "requireExplicitBudgetSignoff": true,
+                    "estimatedBudgetUsd": 450
+                  }
+                },
+                {
+                  "id": "c-4",
+                  "label": "Publish to Meta Ads Manager",
+                  "category": "meta_ads",
+                  "actionType": "publish_meta_campaign",
+                  "requiresIntegration": "meta_ads",
+                  "requiresApproval": true,
+                  "approvalCategory": "ad_campaign",
+                  "x": 820,
+                  "y": 55,
+                  "config": {
+                    "initialStatus": "PAUSED"
+                  }
+                },
+                {
+                  "id": "c-5",
+                  "label": "Publish to Snapchat Ads",
+                  "category": "snapchat_ads",
+                  "actionType": "publish_snapchat_campaign",
+                  "requiresIntegration": "snapchat",
+                  "requiresApproval": true,
+                  "approvalCategory": "ad_campaign",
+                  "x": 820,
+                  "y": 195,
+                  "config": {
+                    "initialStatus": "PAUSED"
+                  }
+                },
+                {
+                  "id": "c-6",
+                  "label": "Monitor ROAS & Recommend Optimizations",
+                  "category": "ai_agent",
+                  "actionType": "monitor_campaign_roas",
+                  "agentId": "finance_analytics",
+                  "requiresIntegration": "gemini",
+                  "x": 1080,
+                  "y": 120,
+                  "config": {
+                    "alertBelowRoas": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ce-1",
+                  "source": "c-1",
+                  "target": "c-2"
+                },
+                {
+                  "id": "ce-2",
+                  "source": "c-2",
+                  "target": "c-3"
+                },
+                {
+                  "id": "ce-3",
+                  "source": "c-3",
+                  "target": "c-4",
+                  "label": "approved"
+                },
+                {
+                  "id": "ce-4",
+                  "source": "c-3",
+                  "target": "c-5",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ce-5",
+                  "source": "c-4",
+                  "target": "c-6"
+                },
+                {
+                  "id": "ce-6",
+                  "source": "c-5",
+                  "target": "c-6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-d",
+          "name": "Workflow D: Abandoned Cart Recovery",
+          "description": "Detect abandoned checkout → Verify customer opt-in consent → AI Sales drafts personalized message → Send authorized template → Track conversion.",
+          "templateKey": "D",
+          "enabled": true,
+          "triggerType": "shopify.checkout.abandoned",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": false,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.860Z",
+          "updatedAt": "2026-12-06T14:47:57.860Z",
+          "lastRunAt": "2026-12-06T13:42:57.860Z",
+          "runsCount": 9,
+          "successCount": 9,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "d-1",
+              "label": "Detect Abandoned Checkout",
+              "category": "trigger",
+              "actionType": "shopify_checkout_abandoned",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "waitMinutes": 45
+              }
+            },
+            {
+              "id": "d-2",
+              "label": "Verify Customer Marketing Consent",
+              "category": "filter",
+              "actionType": "check_opt_in_consent",
+              "x": 310,
+              "y": 120,
+              "config": {
+                "requireWhatsAppOrEmailOptIn": true
+              }
+            },
+            {
+              "id": "d-3",
+              "label": "AI Sales: Personalized Recovery Copy",
+              "category": "ai_agent",
+              "actionType": "draft_cart_recovery",
+              "agentId": "sales",
+              "requiresIntegration": "gemini",
+              "x": 560,
+              "y": 120,
+              "config": {
+                "maxAuthorizedDiscountPct": 10
+              }
+            },
+            {
+              "id": "d-4",
+              "label": "Send Authorized Recovery Message",
+              "category": "whatsapp",
+              "actionType": "send_approved_template",
+              "requiresIntegration": "whatsapp",
+              "x": 820,
+              "y": 120,
+              "config": {
+                "templateName": "abandoned_cart_gentle_v1"
+              }
+            },
+            {
+              "id": "d-5",
+              "label": "Track Recovered Revenue",
+              "category": "database",
+              "actionType": "record_cart_conversion",
+              "x": 1070,
+              "y": 120,
+              "config": {
+                "attributionWindowHours": 48
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "de-1",
+              "source": "d-1",
+              "target": "d-2"
+            },
+            {
+              "id": "de-2",
+              "source": "d-2",
+              "target": "d-3",
+              "label": "consented"
+            },
+            {
+              "id": "de-3",
+              "source": "d-3",
+              "target": "d-4"
+            },
+            {
+              "id": "de-4",
+              "source": "d-4",
+              "target": "d-5"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.860Z",
+              "note": "Initial template",
+              "nodeCount": 5,
+              "edgeCount": 4,
+              "nodes": [
+                {
+                  "id": "d-1",
+                  "label": "Detect Abandoned Checkout",
+                  "category": "trigger",
+                  "actionType": "shopify_checkout_abandoned",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "waitMinutes": 45
+                  }
+                },
+                {
+                  "id": "d-2",
+                  "label": "Verify Customer Marketing Consent",
+                  "category": "filter",
+                  "actionType": "check_opt_in_consent",
+                  "x": 310,
+                  "y": 120,
+                  "config": {
+                    "requireWhatsAppOrEmailOptIn": true
+                  }
+                },
+                {
+                  "id": "d-3",
+                  "label": "AI Sales: Personalized Recovery Copy",
+                  "category": "ai_agent",
+                  "actionType": "draft_cart_recovery",
+                  "agentId": "sales",
+                  "requiresIntegration": "gemini",
+                  "x": 560,
+                  "y": 120,
+                  "config": {
+                    "maxAuthorizedDiscountPct": 10
+                  }
+                },
+                {
+                  "id": "d-4",
+                  "label": "Send Authorized Recovery Message",
+                  "category": "whatsapp",
+                  "actionType": "send_approved_template",
+                  "requiresIntegration": "whatsapp",
+                  "x": 820,
+                  "y": 120,
+                  "config": {
+                    "templateName": "abandoned_cart_gentle_v1"
+                  }
+                },
+                {
+                  "id": "d-5",
+                  "label": "Track Recovered Revenue",
+                  "category": "database",
+                  "actionType": "record_cart_conversion",
+                  "x": 1070,
+                  "y": 120,
+                  "config": {
+                    "attributionWindowHours": 48
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "de-1",
+                  "source": "d-1",
+                  "target": "d-2"
+                },
+                {
+                  "id": "de-2",
+                  "source": "d-2",
+                  "target": "d-3",
+                  "label": "consented"
+                },
+                {
+                  "id": "de-3",
+                  "source": "d-3",
+                  "target": "d-4"
+                },
+                {
+                  "id": "de-4",
+                  "source": "d-4",
+                  "target": "d-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-e",
+          "name": "Workflow E: Delivery Issue Management",
+          "description": "Detect shipment delay → Retrieve carrier tracking → Notify customer → Open support ticket → Escalate unresolved delivery problems automatically.",
+          "templateKey": "E",
+          "enabled": true,
+          "triggerType": "shipping.delay.detected",
+          "scheduleIntervalMinutes": 60,
+          "parallelEnabled": true,
+          "maxRetries": 3,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.860Z",
+          "updatedAt": "2026-12-06T14:47:57.860Z",
+          "lastRunAt": "2026-12-06T13:27:57.860Z",
+          "runsCount": 4,
+          "successCount": 4,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "e-1",
+              "label": "Detect Shipment Delay / Failure",
+              "category": "trigger",
+              "actionType": "carrier_delay_detected",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "delayThresholdHours": 48
+              }
+            },
+            {
+              "id": "e-2",
+              "label": "AI Delivery Agent Checks Tracking",
+              "category": "ai_agent",
+              "actionType": "inspect_carrier_tracking",
+              "agentId": "delivery",
+              "requiresIntegration": "gemini",
+              "x": 320,
+              "y": 120,
+              "config": {
+                "checkTapstitchAndCarriers": true
+              }
+            },
+            {
+              "id": "e-3",
+              "label": "Notify Customer Proactively",
+              "category": "whatsapp",
+              "actionType": "send_delay_update",
+              "requiresIntegration": "whatsapp",
+              "x": 580,
+              "y": 65,
+              "config": {
+                "includeVerifiedTrackingOnly": true
+              }
+            },
+            {
+              "id": "e-4",
+              "label": "Create Support Ticket & Carrier Inquiry",
+              "category": "database",
+              "actionType": "open_delivery_ticket",
+              "x": 580,
+              "y": 205,
+              "config": {
+                "priority": "high"
+              }
+            },
+            {
+              "id": "e-5",
+              "label": "Escalate Unresolved Issue to Owner",
+              "category": "error_handling",
+              "actionType": "escalate_unresolved_shipment",
+              "x": 860,
+              "y": 120,
+              "config": {
+                "escalateAfterHours": 24
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ee-1",
+              "source": "e-1",
+              "target": "e-2"
+            },
+            {
+              "id": "ee-2",
+              "source": "e-2",
+              "target": "e-3",
+              "label": "parallel"
+            },
+            {
+              "id": "ee-3",
+              "source": "e-2",
+              "target": "e-4",
+              "label": "parallel"
+            },
+            {
+              "id": "ee-4",
+              "source": "e-4",
+              "target": "e-5",
+              "label": "on_error"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.860Z",
+              "note": "Initial template",
+              "nodeCount": 5,
+              "edgeCount": 4,
+              "nodes": [
+                {
+                  "id": "e-1",
+                  "label": "Detect Shipment Delay / Failure",
+                  "category": "trigger",
+                  "actionType": "carrier_delay_detected",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "delayThresholdHours": 48
+                  }
+                },
+                {
+                  "id": "e-2",
+                  "label": "AI Delivery Agent Checks Tracking",
+                  "category": "ai_agent",
+                  "actionType": "inspect_carrier_tracking",
+                  "agentId": "delivery",
+                  "requiresIntegration": "gemini",
+                  "x": 320,
+                  "y": 120,
+                  "config": {
+                    "checkTapstitchAndCarriers": true
+                  }
+                },
+                {
+                  "id": "e-3",
+                  "label": "Notify Customer Proactively",
+                  "category": "whatsapp",
+                  "actionType": "send_delay_update",
+                  "requiresIntegration": "whatsapp",
+                  "x": 580,
+                  "y": 65,
+                  "config": {
+                    "includeVerifiedTrackingOnly": true
+                  }
+                },
+                {
+                  "id": "e-4",
+                  "label": "Create Support Ticket & Carrier Inquiry",
+                  "category": "database",
+                  "actionType": "open_delivery_ticket",
+                  "x": 580,
+                  "y": 205,
+                  "config": {
+                    "priority": "high"
+                  }
+                },
+                {
+                  "id": "e-5",
+                  "label": "Escalate Unresolved Issue to Owner",
+                  "category": "error_handling",
+                  "actionType": "escalate_unresolved_shipment",
+                  "x": 860,
+                  "y": 120,
+                  "config": {
+                    "escalateAfterHours": 24
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ee-1",
+                  "source": "e-1",
+                  "target": "e-2"
+                },
+                {
+                  "id": "ee-2",
+                  "source": "e-2",
+                  "target": "e-3",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ee-3",
+                  "source": "e-2",
+                  "target": "e-4",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ee-4",
+                  "source": "e-4",
+                  "target": "e-5",
+                  "label": "on_error"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-f",
+          "name": "Workflow F: Daily Business Optimization",
+          "description": "Scheduled daily audit of Shopify sales, ad ROAS, and customer conversations → Spots operational issues → Generates new ad drafts → Sends daily executive summary.",
+          "templateKey": "F",
+          "enabled": true,
+          "triggerType": "schedule.daily",
+          "scheduleIntervalMinutes": 1440,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.860Z",
+          "updatedAt": "2026-12-06T14:47:57.860Z",
+          "lastRunAt": "2026-12-06T12:47:57.860Z",
+          "runsCount": 14,
+          "successCount": 14,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "f-1",
+              "label": "Daily 08:00 Optimization Schedule",
+              "category": "scheduled_task",
+              "actionType": "daily_schedule_trigger",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "cron": "0 8 * * *",
+                "runsWhenBrowserClosed": true
+              }
+            },
+            {
+              "id": "f-2",
+              "label": "Finance Agent: Sales & Ad Spend Audit",
+              "category": "ai_agent",
+              "actionType": "audit_daily_profitability",
+              "agentId": "finance_analytics",
+              "requiresIntegration": "gemini",
+              "x": 320,
+              "y": 60,
+              "config": {
+                "flagUnprofitableAds": true
+              }
+            },
+            {
+              "id": "f-3",
+              "label": "Marketing Agent: Trends & Ad Drafts",
+              "category": "ai_agent",
+              "actionType": "draft_daily_campaigns",
+              "agentId": "marketing",
+              "requiresIntegration": "gemini",
+              "x": 320,
+              "y": 200,
+              "config": {
+                "useGoogleSearchGrounding": true
+              }
+            },
+            {
+              "id": "f-4",
+              "label": "Supervisor Agent: Executive Summary",
+              "category": "ai_agent",
+              "actionType": "compile_executive_summary",
+              "agentId": "supervisor",
+              "requiresIntegration": "gemini",
+              "x": 620,
+              "y": 120,
+              "config": {
+                "detectOperationalBottlenecks": true
+              }
+            },
+            {
+              "id": "f-5",
+              "label": "Deliver Daily Owner Briefing",
+              "category": "notification",
+              "actionType": "send_executive_digest",
+              "x": 900,
+              "y": 120,
+              "config": {
+                "destination": "AI Command Center & Owner Email"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "fe-1",
+              "source": "f-1",
+              "target": "f-2",
+              "label": "parallel"
+            },
+            {
+              "id": "fe-2",
+              "source": "f-1",
+              "target": "f-3",
+              "label": "parallel"
+            },
+            {
+              "id": "fe-3",
+              "source": "f-2",
+              "target": "f-4"
+            },
+            {
+              "id": "fe-4",
+              "source": "f-3",
+              "target": "f-4"
+            },
+            {
+              "id": "fe-5",
+              "source": "f-4",
+              "target": "f-5"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.860Z",
+              "note": "Initial template",
+              "nodeCount": 5,
+              "edgeCount": 5,
+              "nodes": [
+                {
+                  "id": "f-1",
+                  "label": "Daily 08:00 Optimization Schedule",
+                  "category": "scheduled_task",
+                  "actionType": "daily_schedule_trigger",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "cron": "0 8 * * *",
+                    "runsWhenBrowserClosed": true
+                  }
+                },
+                {
+                  "id": "f-2",
+                  "label": "Finance Agent: Sales & Ad Spend Audit",
+                  "category": "ai_agent",
+                  "actionType": "audit_daily_profitability",
+                  "agentId": "finance_analytics",
+                  "requiresIntegration": "gemini",
+                  "x": 320,
+                  "y": 60,
+                  "config": {
+                    "flagUnprofitableAds": true
+                  }
+                },
+                {
+                  "id": "f-3",
+                  "label": "Marketing Agent: Trends & Ad Drafts",
+                  "category": "ai_agent",
+                  "actionType": "draft_daily_campaigns",
+                  "agentId": "marketing",
+                  "requiresIntegration": "gemini",
+                  "x": 320,
+                  "y": 200,
+                  "config": {
+                    "useGoogleSearchGrounding": true
+                  }
+                },
+                {
+                  "id": "f-4",
+                  "label": "Supervisor Agent: Executive Summary",
+                  "category": "ai_agent",
+                  "actionType": "compile_executive_summary",
+                  "agentId": "supervisor",
+                  "requiresIntegration": "gemini",
+                  "x": 620,
+                  "y": 120,
+                  "config": {
+                    "detectOperationalBottlenecks": true
+                  }
+                },
+                {
+                  "id": "f-5",
+                  "label": "Deliver Daily Owner Briefing",
+                  "category": "notification",
+                  "actionType": "send_executive_digest",
+                  "x": 900,
+                  "y": 120,
+                  "config": {
+                    "destination": "AI Command Center & Owner Email"
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "fe-1",
+                  "source": "f-1",
+                  "target": "f-2",
+                  "label": "parallel"
+                },
+                {
+                  "id": "fe-2",
+                  "source": "f-1",
+                  "target": "f-3",
+                  "label": "parallel"
+                },
+                {
+                  "id": "fe-3",
+                  "source": "f-2",
+                  "target": "f-4"
+                },
+                {
+                  "id": "fe-4",
+                  "source": "f-3",
+                  "target": "f-4"
+                },
+                {
+                  "id": "fe-5",
+                  "source": "f-4",
+                  "target": "f-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-g",
+          "name": "Workflow G: Qantara Career AI Autopilot",
+          "description": "Search Jobs → Analyze Job Descriptions → Match CV → Customize CV → Generate Cover Letter → User Approval → Submit Application / Official Portal Redirect → Track Responses → Prepare for Interview.",
+          "templateKey": "G",
+          "enabled": true,
+          "triggerType": "career.autopilot.daily",
+          "scheduleIntervalMinutes": 1440,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.860Z",
+          "updatedAt": "2026-12-06T14:47:57.860Z",
+          "lastRunAt": "2026-12-06T14:22:57.860Z",
+          "runsCount": 5,
+          "successCount": 5,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "g-1",
+              "label": "Search Jobs (LinkedIn, Indeed, Bayt, GulfTalent, Portals)",
+              "category": "scheduled_task",
+              "actionType": "career_search_jobs",
+              "x": 50,
+              "y": 120,
+              "config": {
+                "platforms": "LinkedIn, Indeed, Bayt, GulfTalent, Company Portals",
+                "cadence": "daily"
+              }
+            },
+            {
+              "id": "g-2",
+              "label": "Analyze Job Descriptions",
+              "category": "ai_agent",
+              "actionType": "career_analyze_descriptions",
+              "agentId": "career_ai",
+              "x": 270,
+              "y": 120,
+              "config": {
+                "extractSkillsAndQualifications": true
+              }
+            },
+            {
+              "id": "g-3",
+              "label": "Match CV & Compatibility Score",
+              "category": "filter",
+              "actionType": "career_match_cv",
+              "x": 490,
+              "y": 120,
+              "config": {
+                "minCompatibilityScore": 75,
+                "blockDuplicates": true
+              }
+            },
+            {
+              "id": "g-4",
+              "label": "Customize CV (ATS-Safe, Zero Fabrication)",
+              "category": "ai_agent",
+              "actionType": "career_customize_cv",
+              "agentId": "career_ai",
+              "x": 710,
+              "y": 60,
+              "config": {
+                "strictTruthfulnessGuard": true,
+                "encryptedVault": true
+              }
+            },
+            {
+              "id": "g-5",
+              "label": "Generate Personalized Cover Letter",
+              "category": "ai_agent",
+              "actionType": "career_generate_cover_letter",
+              "agentId": "career_ai",
+              "x": 710,
+              "y": 195,
+              "config": {
+                "groundedInVerifiedCv": true
+              }
+            },
+            {
+              "id": "g-6",
+              "label": "Mandatory User Approval Gate",
+              "category": "human_approval",
+              "actionType": "career_user_approval",
+              "requiresApproval": true,
+              "approvalCategory": "job_application",
+              "x": 950,
+              "y": 120,
+              "config": {
+                "preventDuplicateSubmission": true
+              }
+            },
+            {
+              "id": "g-7",
+              "label": "Submit via Official API or Redirect to Portal",
+              "category": "database",
+              "actionType": "career_submit_or_redirect",
+              "x": 1180,
+              "y": 120,
+              "config": {
+                "neverFabricateSubmission": true,
+                "officialHttpsPortalOnly": true
+              }
+            },
+            {
+              "id": "g-8",
+              "label": "Track Recruiter Responses (Gmail / Outlook)",
+              "category": "notification",
+              "actionType": "career_track_responses",
+              "x": 1410,
+              "y": 60,
+              "config": {
+                "monitorInterviewInvites": true
+              }
+            },
+            {
+              "id": "g-9",
+              "label": "Prepare Technical & HR Interview Pack",
+              "category": "ai_agent",
+              "actionType": "career_prepare_interview",
+              "agentId": "career_ai",
+              "x": 1410,
+              "y": 195,
+              "config": {
+                "technicalAndHrQuestions": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ge-1",
+              "source": "g-1",
+              "target": "g-2"
+            },
+            {
+              "id": "ge-2",
+              "source": "g-2",
+              "target": "g-3"
+            },
+            {
+              "id": "ge-3",
+              "source": "g-3",
+              "target": "g-4",
+              "label": "parallel"
+            },
+            {
+              "id": "ge-4",
+              "source": "g-3",
+              "target": "g-5",
+              "label": "parallel"
+            },
+            {
+              "id": "ge-5",
+              "source": "g-4",
+              "target": "g-6"
+            },
+            {
+              "id": "ge-6",
+              "source": "g-5",
+              "target": "g-6"
+            },
+            {
+              "id": "ge-7",
+              "source": "g-6",
+              "target": "g-7",
+              "label": "approved"
+            },
+            {
+              "id": "ge-8",
+              "source": "g-7",
+              "target": "g-8",
+              "label": "parallel"
+            },
+            {
+              "id": "ge-9",
+              "source": "g-7",
+              "target": "g-9",
+              "label": "parallel"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.860Z",
+              "note": "Initial Career AI Autopilot workflow",
+              "nodeCount": 9,
+              "edgeCount": 9,
+              "nodes": [
+                {
+                  "id": "g-1",
+                  "label": "Search Jobs (LinkedIn, Indeed, Bayt, GulfTalent, Portals)",
+                  "category": "scheduled_task",
+                  "actionType": "career_search_jobs",
+                  "x": 50,
+                  "y": 120,
+                  "config": {
+                    "platforms": "LinkedIn, Indeed, Bayt, GulfTalent, Company Portals",
+                    "cadence": "daily"
+                  }
+                },
+                {
+                  "id": "g-2",
+                  "label": "Analyze Job Descriptions",
+                  "category": "ai_agent",
+                  "actionType": "career_analyze_descriptions",
+                  "agentId": "career_ai",
+                  "x": 270,
+                  "y": 120,
+                  "config": {
+                    "extractSkillsAndQualifications": true
+                  }
+                },
+                {
+                  "id": "g-3",
+                  "label": "Match CV & Compatibility Score",
+                  "category": "filter",
+                  "actionType": "career_match_cv",
+                  "x": 490,
+                  "y": 120,
+                  "config": {
+                    "minCompatibilityScore": 75,
+                    "blockDuplicates": true
+                  }
+                },
+                {
+                  "id": "g-4",
+                  "label": "Customize CV (ATS-Safe, Zero Fabrication)",
+                  "category": "ai_agent",
+                  "actionType": "career_customize_cv",
+                  "agentId": "career_ai",
+                  "x": 710,
+                  "y": 60,
+                  "config": {
+                    "strictTruthfulnessGuard": true,
+                    "encryptedVault": true
+                  }
+                },
+                {
+                  "id": "g-5",
+                  "label": "Generate Personalized Cover Letter",
+                  "category": "ai_agent",
+                  "actionType": "career_generate_cover_letter",
+                  "agentId": "career_ai",
+                  "x": 710,
+                  "y": 195,
+                  "config": {
+                    "groundedInVerifiedCv": true
+                  }
+                },
+                {
+                  "id": "g-6",
+                  "label": "Mandatory User Approval Gate",
+                  "category": "human_approval",
+                  "actionType": "career_user_approval",
+                  "requiresApproval": true,
+                  "approvalCategory": "job_application",
+                  "x": 950,
+                  "y": 120,
+                  "config": {
+                    "preventDuplicateSubmission": true
+                  }
+                },
+                {
+                  "id": "g-7",
+                  "label": "Submit via Official API or Redirect to Portal",
+                  "category": "database",
+                  "actionType": "career_submit_or_redirect",
+                  "x": 1180,
+                  "y": 120,
+                  "config": {
+                    "neverFabricateSubmission": true,
+                    "officialHttpsPortalOnly": true
+                  }
+                },
+                {
+                  "id": "g-8",
+                  "label": "Track Recruiter Responses (Gmail / Outlook)",
+                  "category": "notification",
+                  "actionType": "career_track_responses",
+                  "x": 1410,
+                  "y": 60,
+                  "config": {
+                    "monitorInterviewInvites": true
+                  }
+                },
+                {
+                  "id": "g-9",
+                  "label": "Prepare Technical & HR Interview Pack",
+                  "category": "ai_agent",
+                  "actionType": "career_prepare_interview",
+                  "agentId": "career_ai",
+                  "x": 1410,
+                  "y": 195,
+                  "config": {
+                    "technicalAndHrQuestions": true
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ge-1",
+                  "source": "g-1",
+                  "target": "g-2"
+                },
+                {
+                  "id": "ge-2",
+                  "source": "g-2",
+                  "target": "g-3"
+                },
+                {
+                  "id": "ge-3",
+                  "source": "g-3",
+                  "target": "g-4",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ge-4",
+                  "source": "g-3",
+                  "target": "g-5",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ge-5",
+                  "source": "g-4",
+                  "target": "g-6"
+                },
+                {
+                  "id": "ge-6",
+                  "source": "g-5",
+                  "target": "g-6"
+                },
+                {
+                  "id": "ge-7",
+                  "source": "g-6",
+                  "target": "g-7",
+                  "label": "approved"
+                },
+                {
+                  "id": "ge-8",
+                  "source": "g-7",
+                  "target": "g-8",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ge-9",
+                  "source": "g-7",
+                  "target": "g-9",
+                  "label": "parallel"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "runs": [],
+      "logs": [
+        {
+          "id": "log-seed-1",
+          "timestamp": "2026-12-06T14:29:57.861Z",
+          "runId": "run-seed-1",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "agentId": "supervisor",
+          "action": "Daily Store Health & Conflict Audit",
+          "status": "completed",
+          "dataUsed": "Yahivo catalog (6 SKUs), 5 fulfillment orders, 3 approval requests",
+          "result": "Verified zero duplicate actions; routed 3 pending financial approvals to Central Approval Center.",
+          "error": null
+        },
+        {
+          "id": "log-seed-2",
+          "timestamp": "2026-12-06T14:09:57.861Z",
+          "runId": "run-seed-2",
+          "workflowName": "Workflow C: AI Advertising Campaign",
+          "agentId": "advertising",
+          "action": "Prepare Meta & Snapchat Campaign Drafts",
+          "status": "awaiting_approval",
+          "dataUsed": "Structured Leather Tote ($149) · GCC Audience 24-44",
+          "result": "Paused at Mandatory Human Approval Gate ($450 estimated spend). No ad published.",
+          "error": null
+        },
+        {
+          "id": "log-seed-3",
+          "timestamp": "2026-12-06T14:05:57.861Z",
+          "runId": "run-seed-3",
+          "workflowName": "Workflow B: Order to Delivery",
+          "agentId": "delivery",
+          "action": "Shopify & Tapstitch POD Tracking Check",
+          "status": "configuration_required",
+          "dataUsed": "Order #YH-1047 (2x Heavyweight Cotton Oversized Hoodie)",
+          "result": "Configuration Required: SHOPIFY_STORE_DOMAIN / SHOPIFY_ADMIN_ACCESS_TOKEN not set. Picking list saved locally; live Shopify fulfillment lookup skipped honestly.",
+          "error": "Missing SHOPIFY_STORE_DOMAIN or SHOPIFY_ADMIN_ACCESS_TOKEN in server secrets."
+        }
+      ],
+      "approvals": [
+        {
+          "id": "appr-ad-01",
+          "category": "ad_campaign",
+          "title": "Publish Meta & Snapchat Winter Leather Capsule Campaign",
+          "summary": "AI Advertising Agent created 3 A/B creative variations for Yahivo Structured Tote ($149) targeting GCC shoppers aged 24-44. Requires explicit authorization before publishing.",
+          "requestedByAgent": "advertising",
+          "workflowId": "wf-template-c",
+          "estimatedFinancialImpactUsd": 450,
+          "payloadPreview": {
+            "channels": "Meta Ads Manager + Snapchat Ads",
+            "dailyBudgetUsd": 32,
+            "durationDays": 14,
+            "initialCampaignStatus": "PAUSED_UNTIL_CONFIRMED",
+            "targetRoas": 3.4
+          },
+          "status": "pending",
+          "createdAt": "2026-12-06T14:09:57.860Z",
+          "decidedAt": null,
+          "decidedBy": null,
+          "decisionNote": null
+        },
+        {
+          "id": "appr-disc-02",
+          "category": "discount_campaign",
+          "title": "Consented Abandoned Cart 10% Recovery Offer",
+          "summary": "AI Sales Agent identified 14 consented abandoned checkouts above $120 in the past 48 hours and recommends a single-use 10% code (YAHIVO10) capped at 48h.",
+          "requestedByAgent": "sales",
+          "workflowId": "wf-template-d",
+          "estimatedFinancialImpactUsd": 168,
+          "payloadPreview": {
+            "code": "YAHIVO10",
+            "discountPercent": 10,
+            "eligibleOptInCustomers": 14,
+            "expiryHours": 48
+          },
+          "status": "pending",
+          "createdAt": "2026-12-06T13:35:57.860Z",
+          "decidedAt": null,
+          "decidedBy": null,
+          "decisionNote": null
+        },
+        {
+          "id": "appr-refund-03",
+          "category": "refund",
+          "title": "Partial Refund Review — Order #YH-1042 (Damaged Gift Box)",
+          "summary": "AI Customer Service Agent verified customer identity and escalated a $25 partial refund request for transit box scuffing. Automatic refunds are strictly disabled without owner approval.",
+          "requestedByAgent": "customer_service",
+          "estimatedFinancialImpactUsd": 25,
+          "payloadPreview": {
+            "orderNumber": "#YH-1042",
+            "customerVerified": true,
+            "requestedAmountUsd": 25,
+            "reason": "Outer gift packaging scuffed in transit"
+          },
+          "status": "pending",
+          "createdAt": "2026-12-06T12:52:57.860Z",
+          "decidedAt": null,
+          "decidedBy": null,
+          "decisionNote": null
+        }
+      ],
+      "fulfillmentPipeline": [
+        {
+          "id": "ful-1048",
+          "orderNumber": "#YH-1048",
+          "customerName": "Noura Al-Mansoor",
+          "itemsSummary": "1x Structured Leather Tote (Sand) · 1x Silk Twill Scarf",
+          "totalUsd": 214,
+          "paymentStatus": "paid",
+          "stage": "awaiting_picking",
+          "supplier": "Internal Warehouse",
+          "trackingNumber": null,
+          "issueNote": null,
+          "updatedAt": "2026-12-06T14:47:57.860Z"
+        },
+        {
+          "id": "ful-1047",
+          "orderNumber": "#YH-1047",
+          "customerName": "Tariq Al-Suwaidi",
+          "itemsSummary": "2x Heavyweight Cotton Oversized Hoodie (Charcoal, L)",
+          "totalUsd": 178,
+          "paymentStatus": "paid",
+          "stage": "awaiting_packing",
+          "supplier": "Tapstitch Print-on-Demand",
+          "trackingNumber": null,
+          "issueNote": "Configure SHOPIFY_STORE_DOMAIN & SHOPIFY_ADMIN_ACCESS_TOKEN to fetch live Tapstitch fulfillment tracking from Shopify.",
+          "updatedAt": "2026-12-06T14:47:57.860Z"
+        },
+        {
+          "id": "ful-1046",
+          "orderNumber": "#YH-1046",
+          "customerName": "Elena Rostova",
+          "itemsSummary": "1x Minimalist Brass Cuff Bracelet",
+          "totalUsd": 89,
+          "paymentStatus": "paid",
+          "stage": "awaiting_fulfillment",
+          "supplier": "3PL Carrier",
+          "trackingNumber": null,
+          "issueNote": null,
+          "updatedAt": "2026-12-06T14:47:57.860Z"
+        },
+        {
+          "id": "ful-1045",
+          "orderNumber": "#YH-1045",
+          "customerName": "Khalid Al-Thani",
+          "itemsSummary": "1x Weekender Leather Duffle (Espresso)",
+          "totalUsd": 320,
+          "paymentStatus": "paid",
+          "stage": "shipped",
+          "supplier": "3PL Carrier",
+          "trackingNumber": "DEMO-TRK-994821",
+          "issueNote": null,
+          "updatedAt": "2026-12-06T14:47:57.860Z"
+        },
+        {
+          "id": "ful-1043",
+          "orderNumber": "#YH-1043",
+          "customerName": "Maha Al-Harbi",
+          "itemsSummary": "1x Embroidered Linen Resort Shirt (M)",
+          "totalUsd": 112,
+          "paymentStatus": "paid",
+          "stage": "delivery_issue",
+          "supplier": "Tapstitch Print-on-Demand",
+          "trackingNumber": "DEMO-TRK-994102",
+          "issueNote": "Carrier scan delayed >48h at regional hub — Workflow E queued proactive customer update.",
+          "updatedAt": "2026-12-06T14:47:57.860Z"
+        }
+      ],
+      "metrics": {
+        "activeAgentsCount": 9,
+        "runningWorkflowsCount": 0,
+        "completedWorkflowsCount": 65,
+        "failedWorkflowsCount": 2,
+        "pendingApprovalsCount": 3,
+        "messagesAnsweredByAi": 128,
+        "ordersAwaitingPicking": 1,
+        "ordersAwaitingPacking": 1,
+        "ordersAwaitingFulfillment": 1,
+        "shippedOrders": 1,
+        "deliveryIssues": 1,
+        "adsGenerated": 14,
+        "adsAwaitingApproval": 1,
+        "activeAds": 0,
+        "revenueUsd": 14820,
+        "aiAssistedSalesUsd": 4390,
+        "aiOperatingCostsUsd": 14.82,
+        "advertisingSpendUsd": 1240,
+        "estimatedTimeSavedHours": 62.5
+      },
+      "auditTrail": [
+        {
+          "id": "oaud-1",
+          "timestamp": "2026-12-06T14:47:57.860Z",
+          "actor": "System",
+          "action": "ORCHESTRATOR_INITIALIZED",
+          "target": "ws-yahivo-demo",
+          "detail": "Central AI Workflow Orchestrator initialized in Smart Autopilot safety profile (approval gates enforced)."
+        }
+      ],
+      "lastSupervisorSummary": {
+        "generatedAt": "2026-12-06T14:47:57.860Z",
+        "headline": "Yahivo Operations Ready — 3 Approvals Awaiting Owner Review",
+        "highlights": [
+          "All 8 specialized AI agents are configured with Gemini primary routing and fallback models.",
+          "Workflows A–F are loaded with strict approval checkpoints on paid ads, discounts, and refunds.",
+          "Order #YH-1047 (Tapstitch POD via Shopify) is queued with honest Configuration Required notice until Shopify API tokens are configured."
+        ],
+        "escalations": [
+          "Approve or edit Meta & Snapchat Winter Capsule Campaign ($450 budget) before publication.",
+          "Review $25 partial refund request for Order #YH-1042."
+        ],
+        "recommendations": [
+          "Activate Smart Autopilot to automate routine order picking lists, Shopify tracking sync, and consented customer replies.",
+          "Configure SHOPIFY_STORE_DOMAIN, SHOPIFY_STOREFRONT_ACCESS_TOKEN, and SHOPIFY_ADMIN_ACCESS_TOKEN in Settings > Secrets for live checkout, shipping rates, and Tapstitch tracking."
+        ],
+        "modelUsed": "gemini-4-carbon"
+      }
+    },
+    "ws-test-dedupe": {
+      "workspaceId": "ws-test-dedupe",
+      "storeName": "Yahivo",
+      "storeDomain": "www.yahivo.com",
+      "planTier": "professional",
+      "autopilotActive": false,
+      "autopilotMode": "smart_autopilot",
+      "emergencyStopped": false,
+      "emergencyStoppedAt": null,
+      "schedulerLastTickAt": null,
+      "agents": [
+        {
+          "id": "supervisor",
+          "name": "AI Supervisor Agent",
+          "roleTitle": "Central Orchestrator & Conflict Resolver",
+          "description": "Coordinates all specialized agents, routes models by complexity, prevents duplicate actions, resolves conflicts, escalates sensitive decisions, and builds daily executive summaries.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-carbon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 42,
+          "tokensUsed": 68400,
+          "costUsd": 0.142,
+          "lastRunAt": "2026-12-06T14:29:57.861Z",
+          "lastSummary": "All 8 agents healthy; 3 high-priority items queued in Approval Center.",
+          "capabilities": [
+            "Objective decomposition",
+            "Multi-agent dispatch",
+            "Duplicate action prevention",
+            "Conflict detection",
+            "Executive daily summaries"
+          ]
+        },
+        {
+          "id": "customer_service",
+          "name": "AI Customer Service Agent",
+          "roleTitle": "Omnichannel Support (AR / EN)",
+          "description": "Responds to WhatsApp, Instagram, Messenger, and web chat using real Shopify catalog info, verifies customer identity before order lookup, tracks shipments, and escalates complex cases.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-3.1-flash-lite",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 128,
+          "tokensUsed": 144200,
+          "costUsd": 0.089,
+          "lastRunAt": "2026-12-06T14:41:57.861Z",
+          "lastSummary": "Resolved sizing & availability questions in Arabic and English; 1 refund request escalated.",
+          "capabilities": [
+            "WhatsApp / IG / Messenger / Web Chat",
+            "Real Shopify inventory lookup",
+            "Order verification guard",
+            "Arabic & English fluency",
+            "Human handoff escalation"
+          ]
+        },
+        {
+          "id": "sales",
+          "name": "AI Sales Agent",
+          "roleTitle": "Conversion & Cart Recovery Specialist",
+          "description": "Turns inquiries into orders, recommends complementary products, creates personalized checkout links, recovers consented abandoned carts, and applies authorized discounts only.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-neon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 64,
+          "tokensUsed": 91500,
+          "costUsd": 0.118,
+          "lastRunAt": "2026-12-06T14:22:57.861Z",
+          "lastSummary": "Generated 9 personalized checkout links and prepared 1 consent-verified cart recovery draft.",
+          "capabilities": [
+            "Product matching & upsells",
+            "Personalized shopping links",
+            "Consent-verified cart recovery",
+            "Authorized discount guardrails",
+            "AI-assisted revenue attribution"
+          ]
+        },
+        {
+          "id": "order_management",
+          "name": "AI Order Management Agent",
+          "roleTitle": "Order Verification & Fulfillment Ops",
+          "description": "Monitors Shopify orders, checks payment and variant availability, builds picking & packing lists, routes orders to warehouse or Tapstitch POD, and spots delayed orders.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-3.1-flash-lite",
+          "autoSelectByComplexity": false,
+          "tasksCompleted": 53,
+          "tokensUsed": 52300,
+          "costUsd": 0.036,
+          "lastRunAt": "2026-12-06T14:35:57.861Z",
+          "lastSummary": "Prepared picking sheets for 2 paid orders; flagged 1 variant awaiting supplier confirmation.",
+          "capabilities": [
+            "Payment & stock verification",
+            "Picking & packing list generation",
+            "Warehouse & Tapstitch routing",
+            "Delayed order anomaly detection",
+            "Verified Shopify fulfillment sync"
+          ]
+        },
+        {
+          "id": "delivery",
+          "name": "AI Delivery Agent",
+          "roleTitle": "Shipping, Tracking & POD Logistics",
+          "description": "Connects with official carrier APIs and print-on-demand suppliers (including Tapstitch), retrieves tracking codes, notifies customers, and escalates delayed or failed deliveries.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": false,
+          "tasksCompleted": 37,
+          "tokensUsed": 38900,
+          "costUsd": 0.022,
+          "lastRunAt": "2026-12-06T14:13:57.861Z",
+          "lastSummary": "Monitoring 4 active shipments; 1 customs delay flagged for customer notification.",
+          "capabilities": [
+            "Official carrier & Tapstitch POD APIs",
+            "Label & shipment dispatch",
+            "Tracking sync to Shopify",
+            "Delay & return escalation",
+            "Shipping cost monitoring"
+          ]
+        },
+        {
+          "id": "marketing",
+          "name": "AI Marketing Agent",
+          "roleTitle": "Growth Strategy & Content Calendar",
+          "description": "Analyzes store demand, spots high-potential SKUs, researches live market trends with Google Search grounding, builds promotional strategies and weekly social content calendars.",
+          "enabled": true,
+          "status": "idle",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-4-neon",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 19,
+          "tokensUsed": 44800,
+          "costUsd": 0.041,
+          "lastRunAt": "2026-12-06T13:17:57.861Z",
+          "lastSummary": "Drafted Q4 luxury leather accessories content calendar with Search-grounded GCC trends.",
+          "capabilities": [
+            "High-potential SKU detection",
+            "Google Search trend grounding",
+            "Target audience segmentation",
+            "Social media content calendars",
+            "Campaign timing optimization"
+          ]
+        },
+        {
+          "id": "advertising",
+          "name": "AI Advertising Agent",
+          "roleTitle": "Creative Studio & Paid Media Buyer",
+          "description": "Generates ad images (Nano Banana) and video ads (Omni Flash), writes Meta/Instagram/Snapchat A/B variations, recommends budgets, and requires explicit human approval before any spend.",
+          "enabled": true,
+          "status": "awaiting_approval",
+          "provider": "gemini",
+          "model": "gemini-4-neon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 24,
+          "tokensUsed": 76200,
+          "costUsd": 0.195,
+          "lastRunAt": "2026-12-06T14:07:57.861Z",
+          "lastSummary": "Prepared 2 Meta/Snapchat A/B campaign drafts awaiting approval before publishing.",
+          "capabilities": [
+            "AI ad images & video generation",
+            "Meta, Instagram & Snapchat copy",
+            "Multi-variant A/B testing",
+            "Mandatory approval gate",
+            "ROAS & CPA monitoring"
+          ]
+        },
+        {
+          "id": "finance_analytics",
+          "name": "AI Finance & Analytics Agent",
+          "roleTitle": "Profitability, CAC & Executive Reports",
+          "description": "Tracks verified vs estimated profit, audits ad spend and CAC, detects unprofitable campaigns, and produces daily/weekly/monthly profitability recommendations.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-carbon",
+          "fallbackModel": "gemini-4-hydrogen",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 31,
+          "tokensUsed": 61100,
+          "costUsd": 0.112,
+          "lastRunAt": "2026-12-06T13:57:57.861Z",
+          "lastSummary": "Flagged 1 ad set with rising CPA and separated verified revenue from estimated margin.",
+          "capabilities": [
+            "Verified vs estimated profitability",
+            "Unprofitable ad detection",
+            "CAC & ROAS telemetry",
+            "Daily/Weekly/Monthly reports",
+            "Margin improvement actions"
+          ]
+        },
+        {
+          "id": "career_ai",
+          "name": "Qantara Career AI Agent",
+          "roleTitle": "Job Search, ATS CV Tailoring & Interview Coach",
+          "description": "Searches supported recruitment platforms, calculates honest CV compatibility scores, tailors ATS CVs without inventing qualifications, drafts cover letters, pauses for User Approval, tracks Gmail/Outlook recruiter replies, and generates technical & HR interview preparation.",
+          "enabled": true,
+          "status": "active",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "fallbackModel": "gemini-4-neon",
+          "autoSelectByComplexity": true,
+          "tasksCompleted": 15,
+          "tokensUsed": 24600,
+          "costUsd": 0.031,
+          "lastRunAt": "2026-12-06T14:25:57.861Z",
+          "lastSummary": "Ranked 5 UAE engineering vacancies (up to 96% compatibility) and enforced User Approval before submission.",
+          "capabilities": [
+            "LinkedIn, Indeed, Bayt, GulfTalent & company portal search",
+            "Smart compatibility scoring & gap detection",
+            "Truthful ATS CV customization (zero fabrication)",
+            "Personalized cover letters & interview prep",
+            "Mandatory user approval & official portal redirect"
+          ]
+        }
+      ],
+      "modelManagement": {
+        "defaultProvider": "gemini",
+        "complexityAutoRouting": true,
+        "dailySpendLimitUsd": 15,
+        "monthlySpendLimitUsd": 250,
+        "dailySpendUsd": 0.786,
+        "monthlySpendUsd": 14.8204,
+        "totalTokensUsed": 602000
+      },
+      "workflows": [
+        {
+          "id": "wf-template-a",
+          "name": "Workflow A: Customer Inquiry to Sale",
+          "description": "Customer sends a message → AI understands inquiry → Shopify product search → AI recommends product & link → Order monitored → Consented follow-up.",
+          "templateKey": "A",
+          "enabled": true,
+          "triggerType": "message.received",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.861Z",
+          "updatedAt": "2026-12-06T14:47:57.861Z",
+          "lastRunAt": "2026-12-06T14:33:57.861Z",
+          "runsCount": 18,
+          "successCount": 17,
+          "failureCount": 1,
+          "nodes": [
+            {
+              "id": "a-1",
+              "label": "Incoming Customer Message",
+              "category": "trigger",
+              "actionType": "omnichannel_message_received",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "channels": "WhatsApp, Instagram, Messenger, Web Chat"
+              }
+            },
+            {
+              "id": "a-2",
+              "label": "AI Customer Service Understands Intent",
+              "category": "ai_agent",
+              "actionType": "analyze_customer_inquiry",
+              "agentId": "customer_service",
+              "requiresIntegration": "gemini",
+              "x": 310,
+              "y": 120,
+              "config": {
+                "languages": "AR, EN",
+                "verifyOrderIdentity": true
+              }
+            },
+            {
+              "id": "a-3",
+              "label": "Shopify Live Product Search",
+              "category": "shopify",
+              "actionType": "search_shopify_catalog",
+              "requiresIntegration": "shopify",
+              "x": 560,
+              "y": 120,
+              "config": {
+                "includeInventory": true,
+                "includeVariants": true
+              }
+            },
+            {
+              "id": "a-4",
+              "label": "AI Sales Recommends & Links",
+              "category": "ai_agent",
+              "actionType": "generate_product_recommendation",
+              "agentId": "sales",
+              "requiresIntegration": "gemini",
+              "x": 810,
+              "y": 120,
+              "config": {
+                "includeComplementarySku": true,
+                "maxDiscountPct": 10
+              }
+            },
+            {
+              "id": "a-5",
+              "label": "Send Authorized Reply & Link",
+              "category": "whatsapp",
+              "actionType": "send_channel_reply",
+              "requiresIntegration": "whatsapp",
+              "x": 1060,
+              "y": 60,
+              "config": {
+                "respect24hWindow": true
+              }
+            },
+            {
+              "id": "a-6",
+              "label": "Monitor Conversion & Follow-Up",
+              "category": "delay",
+              "actionType": "follow_up_window",
+              "delaySeconds": 14400,
+              "x": 1060,
+              "y": 210,
+              "config": {
+                "onlyIfPermitted": true,
+                "maxFollowUps": 1
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ae-1",
+              "source": "a-1",
+              "target": "a-2"
+            },
+            {
+              "id": "ae-2",
+              "source": "a-2",
+              "target": "a-3"
+            },
+            {
+              "id": "ae-3",
+              "source": "a-3",
+              "target": "a-4"
+            },
+            {
+              "id": "ae-4",
+              "source": "a-4",
+              "target": "a-5",
+              "label": "reply"
+            },
+            {
+              "id": "ae-5",
+              "source": "a-4",
+              "target": "a-6",
+              "label": "parallel"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.861Z",
+              "note": "Initial template",
+              "nodeCount": 6,
+              "edgeCount": 5,
+              "nodes": [
+                {
+                  "id": "a-1",
+                  "label": "Incoming Customer Message",
+                  "category": "trigger",
+                  "actionType": "omnichannel_message_received",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "channels": "WhatsApp, Instagram, Messenger, Web Chat"
+                  }
+                },
+                {
+                  "id": "a-2",
+                  "label": "AI Customer Service Understands Intent",
+                  "category": "ai_agent",
+                  "actionType": "analyze_customer_inquiry",
+                  "agentId": "customer_service",
+                  "requiresIntegration": "gemini",
+                  "x": 310,
+                  "y": 120,
+                  "config": {
+                    "languages": "AR, EN",
+                    "verifyOrderIdentity": true
+                  }
+                },
+                {
+                  "id": "a-3",
+                  "label": "Shopify Live Product Search",
+                  "category": "shopify",
+                  "actionType": "search_shopify_catalog",
+                  "requiresIntegration": "shopify",
+                  "x": 560,
+                  "y": 120,
+                  "config": {
+                    "includeInventory": true,
+                    "includeVariants": true
+                  }
+                },
+                {
+                  "id": "a-4",
+                  "label": "AI Sales Recommends & Links",
+                  "category": "ai_agent",
+                  "actionType": "generate_product_recommendation",
+                  "agentId": "sales",
+                  "requiresIntegration": "gemini",
+                  "x": 810,
+                  "y": 120,
+                  "config": {
+                    "includeComplementarySku": true,
+                    "maxDiscountPct": 10
+                  }
+                },
+                {
+                  "id": "a-5",
+                  "label": "Send Authorized Reply & Link",
+                  "category": "whatsapp",
+                  "actionType": "send_channel_reply",
+                  "requiresIntegration": "whatsapp",
+                  "x": 1060,
+                  "y": 60,
+                  "config": {
+                    "respect24hWindow": true
+                  }
+                },
+                {
+                  "id": "a-6",
+                  "label": "Monitor Conversion & Follow-Up",
+                  "category": "delay",
+                  "actionType": "follow_up_window",
+                  "delaySeconds": 14400,
+                  "x": 1060,
+                  "y": 210,
+                  "config": {
+                    "onlyIfPermitted": true,
+                    "maxFollowUps": 1
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ae-1",
+                  "source": "a-1",
+                  "target": "a-2"
+                },
+                {
+                  "id": "ae-2",
+                  "source": "a-2",
+                  "target": "a-3"
+                },
+                {
+                  "id": "ae-3",
+                  "source": "a-3",
+                  "target": "a-4"
+                },
+                {
+                  "id": "ae-4",
+                  "source": "a-4",
+                  "target": "a-5",
+                  "label": "reply"
+                },
+                {
+                  "id": "ae-5",
+                  "source": "a-4",
+                  "target": "a-6",
+                  "label": "parallel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-b",
+          "name": "Workflow B: Order to Delivery",
+          "description": "New Shopify order → Payment & inventory check → Picking list → Assign warehouse or Tapstitch POD → Arrange shipment → Sync tracking → Notify customer.",
+          "templateKey": "B",
+          "enabled": true,
+          "triggerType": "shopify.order.created",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": false,
+          "maxRetries": 3,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.861Z",
+          "updatedAt": "2026-12-06T14:47:57.861Z",
+          "lastRunAt": "2026-12-06T14:19:57.861Z",
+          "runsCount": 11,
+          "successCount": 10,
+          "failureCount": 1,
+          "nodes": [
+            {
+              "id": "b-1",
+              "label": "New Shopify Order",
+              "category": "trigger",
+              "actionType": "shopify_order_created",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "topic": "orders/create"
+              }
+            },
+            {
+              "id": "b-2",
+              "label": "Verify Payment & Inventory",
+              "category": "condition",
+              "actionType": "verify_payment_and_stock",
+              "x": 300,
+              "y": 120,
+              "config": {
+                "requirePaid": true,
+                "requireStockAvailable": true
+              }
+            },
+            {
+              "id": "b-3",
+              "label": "Order Agent: Picking & Packing List",
+              "category": "ai_agent",
+              "actionType": "generate_picking_packing_list",
+              "agentId": "order_management",
+              "requiresIntegration": "gemini",
+              "x": 540,
+              "y": 80,
+              "config": {
+                "assignSupplier": "Warehouse or Tapstitch POD"
+              }
+            },
+            {
+              "id": "b-4",
+              "label": "Route Order via Shopify (Native Tapstitch POD)",
+              "category": "shipping_fulfillment",
+              "actionType": "submit_fulfillment_and_label",
+              "requiresIntegration": "shopify",
+              "x": 790,
+              "y": 80,
+              "config": {
+                "supplierAdapter": "shopify_native_tapstitch",
+                "fetchTracking": true
+              }
+            },
+            {
+              "id": "b-5",
+              "label": "Update Shopify & Notify Customer",
+              "category": "shopify",
+              "actionType": "sync_tracking_and_notify",
+              "requiresIntegration": "shopify",
+              "x": 1040,
+              "y": 80,
+              "config": {
+                "notifyAuthorizedChannel": true
+              }
+            },
+            {
+              "id": "b-6",
+              "label": "Escalate Unpaid / Out-of-Stock",
+              "category": "notification",
+              "actionType": "notify_ops_exception",
+              "x": 540,
+              "y": 230,
+              "config": {
+                "channel": "Owner & Ops Team"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "be-1",
+              "source": "b-1",
+              "target": "b-2"
+            },
+            {
+              "id": "be-2",
+              "source": "b-2",
+              "target": "b-3",
+              "label": "true"
+            },
+            {
+              "id": "be-3",
+              "source": "b-2",
+              "target": "b-6",
+              "label": "false"
+            },
+            {
+              "id": "be-4",
+              "source": "b-3",
+              "target": "b-4"
+            },
+            {
+              "id": "be-5",
+              "source": "b-4",
+              "target": "b-5"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.861Z",
+              "note": "Initial template",
+              "nodeCount": 6,
+              "edgeCount": 5,
+              "nodes": [
+                {
+                  "id": "b-1",
+                  "label": "New Shopify Order",
+                  "category": "trigger",
+                  "actionType": "shopify_order_created",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "topic": "orders/create"
+                  }
+                },
+                {
+                  "id": "b-2",
+                  "label": "Verify Payment & Inventory",
+                  "category": "condition",
+                  "actionType": "verify_payment_and_stock",
+                  "x": 300,
+                  "y": 120,
+                  "config": {
+                    "requirePaid": true,
+                    "requireStockAvailable": true
+                  }
+                },
+                {
+                  "id": "b-3",
+                  "label": "Order Agent: Picking & Packing List",
+                  "category": "ai_agent",
+                  "actionType": "generate_picking_packing_list",
+                  "agentId": "order_management",
+                  "requiresIntegration": "gemini",
+                  "x": 540,
+                  "y": 80,
+                  "config": {
+                    "assignSupplier": "Warehouse or Tapstitch POD"
+                  }
+                },
+                {
+                  "id": "b-4",
+                  "label": "Route Order via Shopify (Native Tapstitch POD)",
+                  "category": "shipping_fulfillment",
+                  "actionType": "submit_fulfillment_and_label",
+                  "requiresIntegration": "shopify",
+                  "x": 790,
+                  "y": 80,
+                  "config": {
+                    "supplierAdapter": "shopify_native_tapstitch",
+                    "fetchTracking": true
+                  }
+                },
+                {
+                  "id": "b-5",
+                  "label": "Update Shopify & Notify Customer",
+                  "category": "shopify",
+                  "actionType": "sync_tracking_and_notify",
+                  "requiresIntegration": "shopify",
+                  "x": 1040,
+                  "y": 80,
+                  "config": {
+                    "notifyAuthorizedChannel": true
+                  }
+                },
+                {
+                  "id": "b-6",
+                  "label": "Escalate Unpaid / Out-of-Stock",
+                  "category": "notification",
+                  "actionType": "notify_ops_exception",
+                  "x": 540,
+                  "y": 230,
+                  "config": {
+                    "channel": "Owner & Ops Team"
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "be-1",
+                  "source": "b-1",
+                  "target": "b-2"
+                },
+                {
+                  "id": "be-2",
+                  "source": "b-2",
+                  "target": "b-3",
+                  "label": "true"
+                },
+                {
+                  "id": "be-3",
+                  "source": "b-2",
+                  "target": "b-6",
+                  "label": "false"
+                },
+                {
+                  "id": "be-4",
+                  "source": "b-3",
+                  "target": "b-4"
+                },
+                {
+                  "id": "be-5",
+                  "source": "b-4",
+                  "target": "b-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-c",
+          "name": "Workflow C: AI Advertising Campaign",
+          "description": "Analyze Shopify sales → Select high-margin SKUs → Generate images, video scripts & captions → Request human approval → Publish to Meta/Snapchat → Monitor ROAS.",
+          "templateKey": "C",
+          "enabled": true,
+          "triggerType": "manual_or_weekly",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.861Z",
+          "updatedAt": "2026-12-06T14:47:57.861Z",
+          "lastRunAt": "2026-12-06T14:02:57.861Z",
+          "runsCount": 6,
+          "successCount": 6,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "c-1",
+              "label": "Analyze Shopify Sales Leaders",
+              "category": "shopify",
+              "actionType": "analyze_top_products",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "lookbackDays": 30
+              }
+            },
+            {
+              "id": "c-2",
+              "label": "AI Advertising Strategy & Creatives",
+              "category": "ai_agent",
+              "actionType": "generate_ad_creatives_and_copy",
+              "agentId": "advertising",
+              "requiresIntegration": "gemini",
+              "x": 310,
+              "y": 120,
+              "config": {
+                "generateImage": true,
+                "generateVideoScript": true,
+                "abVariants": 3
+              }
+            },
+            {
+              "id": "c-3",
+              "label": "Mandatory Human Approval Gate",
+              "category": "human_approval",
+              "actionType": "approve_ad_campaign_spend",
+              "requiresApproval": true,
+              "approvalCategory": "ad_campaign",
+              "x": 560,
+              "y": 120,
+              "config": {
+                "requireExplicitBudgetSignoff": true,
+                "estimatedBudgetUsd": 450
+              }
+            },
+            {
+              "id": "c-4",
+              "label": "Publish to Meta Ads Manager",
+              "category": "meta_ads",
+              "actionType": "publish_meta_campaign",
+              "requiresIntegration": "meta_ads",
+              "requiresApproval": true,
+              "approvalCategory": "ad_campaign",
+              "x": 820,
+              "y": 55,
+              "config": {
+                "initialStatus": "PAUSED"
+              }
+            },
+            {
+              "id": "c-5",
+              "label": "Publish to Snapchat Ads",
+              "category": "snapchat_ads",
+              "actionType": "publish_snapchat_campaign",
+              "requiresIntegration": "snapchat",
+              "requiresApproval": true,
+              "approvalCategory": "ad_campaign",
+              "x": 820,
+              "y": 195,
+              "config": {
+                "initialStatus": "PAUSED"
+              }
+            },
+            {
+              "id": "c-6",
+              "label": "Monitor ROAS & Recommend Optimizations",
+              "category": "ai_agent",
+              "actionType": "monitor_campaign_roas",
+              "agentId": "finance_analytics",
+              "requiresIntegration": "gemini",
+              "x": 1080,
+              "y": 120,
+              "config": {
+                "alertBelowRoas": 2
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ce-1",
+              "source": "c-1",
+              "target": "c-2"
+            },
+            {
+              "id": "ce-2",
+              "source": "c-2",
+              "target": "c-3"
+            },
+            {
+              "id": "ce-3",
+              "source": "c-3",
+              "target": "c-4",
+              "label": "approved"
+            },
+            {
+              "id": "ce-4",
+              "source": "c-3",
+              "target": "c-5",
+              "label": "parallel"
+            },
+            {
+              "id": "ce-5",
+              "source": "c-4",
+              "target": "c-6"
+            },
+            {
+              "id": "ce-6",
+              "source": "c-5",
+              "target": "c-6"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.861Z",
+              "note": "Initial template",
+              "nodeCount": 6,
+              "edgeCount": 6,
+              "nodes": [
+                {
+                  "id": "c-1",
+                  "label": "Analyze Shopify Sales Leaders",
+                  "category": "shopify",
+                  "actionType": "analyze_top_products",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "lookbackDays": 30
+                  }
+                },
+                {
+                  "id": "c-2",
+                  "label": "AI Advertising Strategy & Creatives",
+                  "category": "ai_agent",
+                  "actionType": "generate_ad_creatives_and_copy",
+                  "agentId": "advertising",
+                  "requiresIntegration": "gemini",
+                  "x": 310,
+                  "y": 120,
+                  "config": {
+                    "generateImage": true,
+                    "generateVideoScript": true,
+                    "abVariants": 3
+                  }
+                },
+                {
+                  "id": "c-3",
+                  "label": "Mandatory Human Approval Gate",
+                  "category": "human_approval",
+                  "actionType": "approve_ad_campaign_spend",
+                  "requiresApproval": true,
+                  "approvalCategory": "ad_campaign",
+                  "x": 560,
+                  "y": 120,
+                  "config": {
+                    "requireExplicitBudgetSignoff": true,
+                    "estimatedBudgetUsd": 450
+                  }
+                },
+                {
+                  "id": "c-4",
+                  "label": "Publish to Meta Ads Manager",
+                  "category": "meta_ads",
+                  "actionType": "publish_meta_campaign",
+                  "requiresIntegration": "meta_ads",
+                  "requiresApproval": true,
+                  "approvalCategory": "ad_campaign",
+                  "x": 820,
+                  "y": 55,
+                  "config": {
+                    "initialStatus": "PAUSED"
+                  }
+                },
+                {
+                  "id": "c-5",
+                  "label": "Publish to Snapchat Ads",
+                  "category": "snapchat_ads",
+                  "actionType": "publish_snapchat_campaign",
+                  "requiresIntegration": "snapchat",
+                  "requiresApproval": true,
+                  "approvalCategory": "ad_campaign",
+                  "x": 820,
+                  "y": 195,
+                  "config": {
+                    "initialStatus": "PAUSED"
+                  }
+                },
+                {
+                  "id": "c-6",
+                  "label": "Monitor ROAS & Recommend Optimizations",
+                  "category": "ai_agent",
+                  "actionType": "monitor_campaign_roas",
+                  "agentId": "finance_analytics",
+                  "requiresIntegration": "gemini",
+                  "x": 1080,
+                  "y": 120,
+                  "config": {
+                    "alertBelowRoas": 2
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ce-1",
+                  "source": "c-1",
+                  "target": "c-2"
+                },
+                {
+                  "id": "ce-2",
+                  "source": "c-2",
+                  "target": "c-3"
+                },
+                {
+                  "id": "ce-3",
+                  "source": "c-3",
+                  "target": "c-4",
+                  "label": "approved"
+                },
+                {
+                  "id": "ce-4",
+                  "source": "c-3",
+                  "target": "c-5",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ce-5",
+                  "source": "c-4",
+                  "target": "c-6"
+                },
+                {
+                  "id": "ce-6",
+                  "source": "c-5",
+                  "target": "c-6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-d",
+          "name": "Workflow D: Abandoned Cart Recovery",
+          "description": "Detect abandoned checkout → Verify customer opt-in consent → AI Sales drafts personalized message → Send authorized template → Track conversion.",
+          "templateKey": "D",
+          "enabled": true,
+          "triggerType": "shopify.checkout.abandoned",
+          "scheduleIntervalMinutes": null,
+          "parallelEnabled": false,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.861Z",
+          "updatedAt": "2026-12-06T14:47:57.861Z",
+          "lastRunAt": "2026-12-06T13:42:57.861Z",
+          "runsCount": 9,
+          "successCount": 9,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "d-1",
+              "label": "Detect Abandoned Checkout",
+              "category": "trigger",
+              "actionType": "shopify_checkout_abandoned",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "waitMinutes": 45
+              }
+            },
+            {
+              "id": "d-2",
+              "label": "Verify Customer Marketing Consent",
+              "category": "filter",
+              "actionType": "check_opt_in_consent",
+              "x": 310,
+              "y": 120,
+              "config": {
+                "requireWhatsAppOrEmailOptIn": true
+              }
+            },
+            {
+              "id": "d-3",
+              "label": "AI Sales: Personalized Recovery Copy",
+              "category": "ai_agent",
+              "actionType": "draft_cart_recovery",
+              "agentId": "sales",
+              "requiresIntegration": "gemini",
+              "x": 560,
+              "y": 120,
+              "config": {
+                "maxAuthorizedDiscountPct": 10
+              }
+            },
+            {
+              "id": "d-4",
+              "label": "Send Authorized Recovery Message",
+              "category": "whatsapp",
+              "actionType": "send_approved_template",
+              "requiresIntegration": "whatsapp",
+              "x": 820,
+              "y": 120,
+              "config": {
+                "templateName": "abandoned_cart_gentle_v1"
+              }
+            },
+            {
+              "id": "d-5",
+              "label": "Track Recovered Revenue",
+              "category": "database",
+              "actionType": "record_cart_conversion",
+              "x": 1070,
+              "y": 120,
+              "config": {
+                "attributionWindowHours": 48
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "de-1",
+              "source": "d-1",
+              "target": "d-2"
+            },
+            {
+              "id": "de-2",
+              "source": "d-2",
+              "target": "d-3",
+              "label": "consented"
+            },
+            {
+              "id": "de-3",
+              "source": "d-3",
+              "target": "d-4"
+            },
+            {
+              "id": "de-4",
+              "source": "d-4",
+              "target": "d-5"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.861Z",
+              "note": "Initial template",
+              "nodeCount": 5,
+              "edgeCount": 4,
+              "nodes": [
+                {
+                  "id": "d-1",
+                  "label": "Detect Abandoned Checkout",
+                  "category": "trigger",
+                  "actionType": "shopify_checkout_abandoned",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "waitMinutes": 45
+                  }
+                },
+                {
+                  "id": "d-2",
+                  "label": "Verify Customer Marketing Consent",
+                  "category": "filter",
+                  "actionType": "check_opt_in_consent",
+                  "x": 310,
+                  "y": 120,
+                  "config": {
+                    "requireWhatsAppOrEmailOptIn": true
+                  }
+                },
+                {
+                  "id": "d-3",
+                  "label": "AI Sales: Personalized Recovery Copy",
+                  "category": "ai_agent",
+                  "actionType": "draft_cart_recovery",
+                  "agentId": "sales",
+                  "requiresIntegration": "gemini",
+                  "x": 560,
+                  "y": 120,
+                  "config": {
+                    "maxAuthorizedDiscountPct": 10
+                  }
+                },
+                {
+                  "id": "d-4",
+                  "label": "Send Authorized Recovery Message",
+                  "category": "whatsapp",
+                  "actionType": "send_approved_template",
+                  "requiresIntegration": "whatsapp",
+                  "x": 820,
+                  "y": 120,
+                  "config": {
+                    "templateName": "abandoned_cart_gentle_v1"
+                  }
+                },
+                {
+                  "id": "d-5",
+                  "label": "Track Recovered Revenue",
+                  "category": "database",
+                  "actionType": "record_cart_conversion",
+                  "x": 1070,
+                  "y": 120,
+                  "config": {
+                    "attributionWindowHours": 48
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "de-1",
+                  "source": "d-1",
+                  "target": "d-2"
+                },
+                {
+                  "id": "de-2",
+                  "source": "d-2",
+                  "target": "d-3",
+                  "label": "consented"
+                },
+                {
+                  "id": "de-3",
+                  "source": "d-3",
+                  "target": "d-4"
+                },
+                {
+                  "id": "de-4",
+                  "source": "d-4",
+                  "target": "d-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-e",
+          "name": "Workflow E: Delivery Issue Management",
+          "description": "Detect shipment delay → Retrieve carrier tracking → Notify customer → Open support ticket → Escalate unresolved delivery problems automatically.",
+          "templateKey": "E",
+          "enabled": true,
+          "triggerType": "shipping.delay.detected",
+          "scheduleIntervalMinutes": 60,
+          "parallelEnabled": true,
+          "maxRetries": 3,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.861Z",
+          "updatedAt": "2026-12-06T14:47:57.861Z",
+          "lastRunAt": "2026-12-06T13:27:57.861Z",
+          "runsCount": 4,
+          "successCount": 4,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "e-1",
+              "label": "Detect Shipment Delay / Failure",
+              "category": "trigger",
+              "actionType": "carrier_delay_detected",
+              "requiresIntegration": "shopify",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "delayThresholdHours": 48
+              }
+            },
+            {
+              "id": "e-2",
+              "label": "AI Delivery Agent Checks Tracking",
+              "category": "ai_agent",
+              "actionType": "inspect_carrier_tracking",
+              "agentId": "delivery",
+              "requiresIntegration": "gemini",
+              "x": 320,
+              "y": 120,
+              "config": {
+                "checkTapstitchAndCarriers": true
+              }
+            },
+            {
+              "id": "e-3",
+              "label": "Notify Customer Proactively",
+              "category": "whatsapp",
+              "actionType": "send_delay_update",
+              "requiresIntegration": "whatsapp",
+              "x": 580,
+              "y": 65,
+              "config": {
+                "includeVerifiedTrackingOnly": true
+              }
+            },
+            {
+              "id": "e-4",
+              "label": "Create Support Ticket & Carrier Inquiry",
+              "category": "database",
+              "actionType": "open_delivery_ticket",
+              "x": 580,
+              "y": 205,
+              "config": {
+                "priority": "high"
+              }
+            },
+            {
+              "id": "e-5",
+              "label": "Escalate Unresolved Issue to Owner",
+              "category": "error_handling",
+              "actionType": "escalate_unresolved_shipment",
+              "x": 860,
+              "y": 120,
+              "config": {
+                "escalateAfterHours": 24
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ee-1",
+              "source": "e-1",
+              "target": "e-2"
+            },
+            {
+              "id": "ee-2",
+              "source": "e-2",
+              "target": "e-3",
+              "label": "parallel"
+            },
+            {
+              "id": "ee-3",
+              "source": "e-2",
+              "target": "e-4",
+              "label": "parallel"
+            },
+            {
+              "id": "ee-4",
+              "source": "e-4",
+              "target": "e-5",
+              "label": "on_error"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.861Z",
+              "note": "Initial template",
+              "nodeCount": 5,
+              "edgeCount": 4,
+              "nodes": [
+                {
+                  "id": "e-1",
+                  "label": "Detect Shipment Delay / Failure",
+                  "category": "trigger",
+                  "actionType": "carrier_delay_detected",
+                  "requiresIntegration": "shopify",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "delayThresholdHours": 48
+                  }
+                },
+                {
+                  "id": "e-2",
+                  "label": "AI Delivery Agent Checks Tracking",
+                  "category": "ai_agent",
+                  "actionType": "inspect_carrier_tracking",
+                  "agentId": "delivery",
+                  "requiresIntegration": "gemini",
+                  "x": 320,
+                  "y": 120,
+                  "config": {
+                    "checkTapstitchAndCarriers": true
+                  }
+                },
+                {
+                  "id": "e-3",
+                  "label": "Notify Customer Proactively",
+                  "category": "whatsapp",
+                  "actionType": "send_delay_update",
+                  "requiresIntegration": "whatsapp",
+                  "x": 580,
+                  "y": 65,
+                  "config": {
+                    "includeVerifiedTrackingOnly": true
+                  }
+                },
+                {
+                  "id": "e-4",
+                  "label": "Create Support Ticket & Carrier Inquiry",
+                  "category": "database",
+                  "actionType": "open_delivery_ticket",
+                  "x": 580,
+                  "y": 205,
+                  "config": {
+                    "priority": "high"
+                  }
+                },
+                {
+                  "id": "e-5",
+                  "label": "Escalate Unresolved Issue to Owner",
+                  "category": "error_handling",
+                  "actionType": "escalate_unresolved_shipment",
+                  "x": 860,
+                  "y": 120,
+                  "config": {
+                    "escalateAfterHours": 24
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ee-1",
+                  "source": "e-1",
+                  "target": "e-2"
+                },
+                {
+                  "id": "ee-2",
+                  "source": "e-2",
+                  "target": "e-3",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ee-3",
+                  "source": "e-2",
+                  "target": "e-4",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ee-4",
+                  "source": "e-4",
+                  "target": "e-5",
+                  "label": "on_error"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-f",
+          "name": "Workflow F: Daily Business Optimization",
+          "description": "Scheduled daily audit of Shopify sales, ad ROAS, and customer conversations → Spots operational issues → Generates new ad drafts → Sends daily executive summary.",
+          "templateKey": "F",
+          "enabled": true,
+          "triggerType": "schedule.daily",
+          "scheduleIntervalMinutes": 1440,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.861Z",
+          "updatedAt": "2026-12-06T14:47:57.861Z",
+          "lastRunAt": "2026-12-06T14:47:57.864Z",
+          "runsCount": 15,
+          "successCount": 14,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "f-1",
+              "label": "Daily 08:00 Optimization Schedule",
+              "category": "scheduled_task",
+              "actionType": "daily_schedule_trigger",
+              "x": 60,
+              "y": 120,
+              "config": {
+                "cron": "0 8 * * *",
+                "runsWhenBrowserClosed": true
+              }
+            },
+            {
+              "id": "f-2",
+              "label": "Finance Agent: Sales & Ad Spend Audit",
+              "category": "ai_agent",
+              "actionType": "audit_daily_profitability",
+              "agentId": "finance_analytics",
+              "requiresIntegration": "gemini",
+              "x": 320,
+              "y": 60,
+              "config": {
+                "flagUnprofitableAds": true
+              }
+            },
+            {
+              "id": "f-3",
+              "label": "Marketing Agent: Trends & Ad Drafts",
+              "category": "ai_agent",
+              "actionType": "draft_daily_campaigns",
+              "agentId": "marketing",
+              "requiresIntegration": "gemini",
+              "x": 320,
+              "y": 200,
+              "config": {
+                "useGoogleSearchGrounding": true
+              }
+            },
+            {
+              "id": "f-4",
+              "label": "Supervisor Agent: Executive Summary",
+              "category": "ai_agent",
+              "actionType": "compile_executive_summary",
+              "agentId": "supervisor",
+              "requiresIntegration": "gemini",
+              "x": 620,
+              "y": 120,
+              "config": {
+                "detectOperationalBottlenecks": true
+              }
+            },
+            {
+              "id": "f-5",
+              "label": "Deliver Daily Owner Briefing",
+              "category": "notification",
+              "actionType": "send_executive_digest",
+              "x": 900,
+              "y": 120,
+              "config": {
+                "destination": "AI Command Center & Owner Email"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "fe-1",
+              "source": "f-1",
+              "target": "f-2",
+              "label": "parallel"
+            },
+            {
+              "id": "fe-2",
+              "source": "f-1",
+              "target": "f-3",
+              "label": "parallel"
+            },
+            {
+              "id": "fe-3",
+              "source": "f-2",
+              "target": "f-4"
+            },
+            {
+              "id": "fe-4",
+              "source": "f-3",
+              "target": "f-4"
+            },
+            {
+              "id": "fe-5",
+              "source": "f-4",
+              "target": "f-5"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.861Z",
+              "note": "Initial template",
+              "nodeCount": 5,
+              "edgeCount": 5,
+              "nodes": [
+                {
+                  "id": "f-1",
+                  "label": "Daily 08:00 Optimization Schedule",
+                  "category": "scheduled_task",
+                  "actionType": "daily_schedule_trigger",
+                  "x": 60,
+                  "y": 120,
+                  "config": {
+                    "cron": "0 8 * * *",
+                    "runsWhenBrowserClosed": true
+                  }
+                },
+                {
+                  "id": "f-2",
+                  "label": "Finance Agent: Sales & Ad Spend Audit",
+                  "category": "ai_agent",
+                  "actionType": "audit_daily_profitability",
+                  "agentId": "finance_analytics",
+                  "requiresIntegration": "gemini",
+                  "x": 320,
+                  "y": 60,
+                  "config": {
+                    "flagUnprofitableAds": true
+                  }
+                },
+                {
+                  "id": "f-3",
+                  "label": "Marketing Agent: Trends & Ad Drafts",
+                  "category": "ai_agent",
+                  "actionType": "draft_daily_campaigns",
+                  "agentId": "marketing",
+                  "requiresIntegration": "gemini",
+                  "x": 320,
+                  "y": 200,
+                  "config": {
+                    "useGoogleSearchGrounding": true
+                  }
+                },
+                {
+                  "id": "f-4",
+                  "label": "Supervisor Agent: Executive Summary",
+                  "category": "ai_agent",
+                  "actionType": "compile_executive_summary",
+                  "agentId": "supervisor",
+                  "requiresIntegration": "gemini",
+                  "x": 620,
+                  "y": 120,
+                  "config": {
+                    "detectOperationalBottlenecks": true
+                  }
+                },
+                {
+                  "id": "f-5",
+                  "label": "Deliver Daily Owner Briefing",
+                  "category": "notification",
+                  "actionType": "send_executive_digest",
+                  "x": 900,
+                  "y": 120,
+                  "config": {
+                    "destination": "AI Command Center & Owner Email"
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "fe-1",
+                  "source": "f-1",
+                  "target": "f-2",
+                  "label": "parallel"
+                },
+                {
+                  "id": "fe-2",
+                  "source": "f-1",
+                  "target": "f-3",
+                  "label": "parallel"
+                },
+                {
+                  "id": "fe-3",
+                  "source": "f-2",
+                  "target": "f-4"
+                },
+                {
+                  "id": "fe-4",
+                  "source": "f-3",
+                  "target": "f-4"
+                },
+                {
+                  "id": "fe-5",
+                  "source": "f-4",
+                  "target": "f-5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wf-template-g",
+          "name": "Workflow G: Qantara Career AI Autopilot",
+          "description": "Search Jobs → Analyze Job Descriptions → Match CV → Customize CV → Generate Cover Letter → User Approval → Submit Application / Official Portal Redirect → Track Responses → Prepare for Interview.",
+          "templateKey": "G",
+          "enabled": true,
+          "triggerType": "career.autopilot.daily",
+          "scheduleIntervalMinutes": 1440,
+          "parallelEnabled": true,
+          "maxRetries": 2,
+          "version": 1,
+          "createdAt": "2026-12-06T14:47:57.861Z",
+          "updatedAt": "2026-12-06T14:47:57.861Z",
+          "lastRunAt": "2026-12-06T14:22:57.861Z",
+          "runsCount": 5,
+          "successCount": 5,
+          "failureCount": 0,
+          "nodes": [
+            {
+              "id": "g-1",
+              "label": "Search Jobs (LinkedIn, Indeed, Bayt, GulfTalent, Portals)",
+              "category": "scheduled_task",
+              "actionType": "career_search_jobs",
+              "x": 50,
+              "y": 120,
+              "config": {
+                "platforms": "LinkedIn, Indeed, Bayt, GulfTalent, Company Portals",
+                "cadence": "daily"
+              }
+            },
+            {
+              "id": "g-2",
+              "label": "Analyze Job Descriptions",
+              "category": "ai_agent",
+              "actionType": "career_analyze_descriptions",
+              "agentId": "career_ai",
+              "x": 270,
+              "y": 120,
+              "config": {
+                "extractSkillsAndQualifications": true
+              }
+            },
+            {
+              "id": "g-3",
+              "label": "Match CV & Compatibility Score",
+              "category": "filter",
+              "actionType": "career_match_cv",
+              "x": 490,
+              "y": 120,
+              "config": {
+                "minCompatibilityScore": 75,
+                "blockDuplicates": true
+              }
+            },
+            {
+              "id": "g-4",
+              "label": "Customize CV (ATS-Safe, Zero Fabrication)",
+              "category": "ai_agent",
+              "actionType": "career_customize_cv",
+              "agentId": "career_ai",
+              "x": 710,
+              "y": 60,
+              "config": {
+                "strictTruthfulnessGuard": true,
+                "encryptedVault": true
+              }
+            },
+            {
+              "id": "g-5",
+              "label": "Generate Personalized Cover Letter",
+              "category": "ai_agent",
+              "actionType": "career_generate_cover_letter",
+              "agentId": "career_ai",
+              "x": 710,
+              "y": 195,
+              "config": {
+                "groundedInVerifiedCv": true
+              }
+            },
+            {
+              "id": "g-6",
+              "label": "Mandatory User Approval Gate",
+              "category": "human_approval",
+              "actionType": "career_user_approval",
+              "requiresApproval": true,
+              "approvalCategory": "job_application",
+              "x": 950,
+              "y": 120,
+              "config": {
+                "preventDuplicateSubmission": true
+              }
+            },
+            {
+              "id": "g-7",
+              "label": "Submit via Official API or Redirect to Portal",
+              "category": "database",
+              "actionType": "career_submit_or_redirect",
+              "x": 1180,
+              "y": 120,
+              "config": {
+                "neverFabricateSubmission": true,
+                "officialHttpsPortalOnly": true
+              }
+            },
+            {
+              "id": "g-8",
+              "label": "Track Recruiter Responses (Gmail / Outlook)",
+              "category": "notification",
+              "actionType": "career_track_responses",
+              "x": 1410,
+              "y": 60,
+              "config": {
+                "monitorInterviewInvites": true
+              }
+            },
+            {
+              "id": "g-9",
+              "label": "Prepare Technical & HR Interview Pack",
+              "category": "ai_agent",
+              "actionType": "career_prepare_interview",
+              "agentId": "career_ai",
+              "x": 1410,
+              "y": 195,
+              "config": {
+                "technicalAndHrQuestions": true
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "ge-1",
+              "source": "g-1",
+              "target": "g-2"
+            },
+            {
+              "id": "ge-2",
+              "source": "g-2",
+              "target": "g-3"
+            },
+            {
+              "id": "ge-3",
+              "source": "g-3",
+              "target": "g-4",
+              "label": "parallel"
+            },
+            {
+              "id": "ge-4",
+              "source": "g-3",
+              "target": "g-5",
+              "label": "parallel"
+            },
+            {
+              "id": "ge-5",
+              "source": "g-4",
+              "target": "g-6"
+            },
+            {
+              "id": "ge-6",
+              "source": "g-5",
+              "target": "g-6"
+            },
+            {
+              "id": "ge-7",
+              "source": "g-6",
+              "target": "g-7",
+              "label": "approved"
+            },
+            {
+              "id": "ge-8",
+              "source": "g-7",
+              "target": "g-8",
+              "label": "parallel"
+            },
+            {
+              "id": "ge-9",
+              "source": "g-7",
+              "target": "g-9",
+              "label": "parallel"
+            }
+          ],
+          "versions": [
+            {
+              "version": 1,
+              "savedAt": "2026-12-06T14:47:57.861Z",
+              "note": "Initial Career AI Autopilot workflow",
+              "nodeCount": 9,
+              "edgeCount": 9,
+              "nodes": [
+                {
+                  "id": "g-1",
+                  "label": "Search Jobs (LinkedIn, Indeed, Bayt, GulfTalent, Portals)",
+                  "category": "scheduled_task",
+                  "actionType": "career_search_jobs",
+                  "x": 50,
+                  "y": 120,
+                  "config": {
+                    "platforms": "LinkedIn, Indeed, Bayt, GulfTalent, Company Portals",
+                    "cadence": "daily"
+                  }
+                },
+                {
+                  "id": "g-2",
+                  "label": "Analyze Job Descriptions",
+                  "category": "ai_agent",
+                  "actionType": "career_analyze_descriptions",
+                  "agentId": "career_ai",
+                  "x": 270,
+                  "y": 120,
+                  "config": {
+                    "extractSkillsAndQualifications": true
+                  }
+                },
+                {
+                  "id": "g-3",
+                  "label": "Match CV & Compatibility Score",
+                  "category": "filter",
+                  "actionType": "career_match_cv",
+                  "x": 490,
+                  "y": 120,
+                  "config": {
+                    "minCompatibilityScore": 75,
+                    "blockDuplicates": true
+                  }
+                },
+                {
+                  "id": "g-4",
+                  "label": "Customize CV (ATS-Safe, Zero Fabrication)",
+                  "category": "ai_agent",
+                  "actionType": "career_customize_cv",
+                  "agentId": "career_ai",
+                  "x": 710,
+                  "y": 60,
+                  "config": {
+                    "strictTruthfulnessGuard": true,
+                    "encryptedVault": true
+                  }
+                },
+                {
+                  "id": "g-5",
+                  "label": "Generate Personalized Cover Letter",
+                  "category": "ai_agent",
+                  "actionType": "career_generate_cover_letter",
+                  "agentId": "career_ai",
+                  "x": 710,
+                  "y": 195,
+                  "config": {
+                    "groundedInVerifiedCv": true
+                  }
+                },
+                {
+                  "id": "g-6",
+                  "label": "Mandatory User Approval Gate",
+                  "category": "human_approval",
+                  "actionType": "career_user_approval",
+                  "requiresApproval": true,
+                  "approvalCategory": "job_application",
+                  "x": 950,
+                  "y": 120,
+                  "config": {
+                    "preventDuplicateSubmission": true
+                  }
+                },
+                {
+                  "id": "g-7",
+                  "label": "Submit via Official API or Redirect to Portal",
+                  "category": "database",
+                  "actionType": "career_submit_or_redirect",
+                  "x": 1180,
+                  "y": 120,
+                  "config": {
+                    "neverFabricateSubmission": true,
+                    "officialHttpsPortalOnly": true
+                  }
+                },
+                {
+                  "id": "g-8",
+                  "label": "Track Recruiter Responses (Gmail / Outlook)",
+                  "category": "notification",
+                  "actionType": "career_track_responses",
+                  "x": 1410,
+                  "y": 60,
+                  "config": {
+                    "monitorInterviewInvites": true
+                  }
+                },
+                {
+                  "id": "g-9",
+                  "label": "Prepare Technical & HR Interview Pack",
+                  "category": "ai_agent",
+                  "actionType": "career_prepare_interview",
+                  "agentId": "career_ai",
+                  "x": 1410,
+                  "y": 195,
+                  "config": {
+                    "technicalAndHrQuestions": true
+                  }
+                }
+              ],
+              "edges": [
+                {
+                  "id": "ge-1",
+                  "source": "g-1",
+                  "target": "g-2"
+                },
+                {
+                  "id": "ge-2",
+                  "source": "g-2",
+                  "target": "g-3"
+                },
+                {
+                  "id": "ge-3",
+                  "source": "g-3",
+                  "target": "g-4",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ge-4",
+                  "source": "g-3",
+                  "target": "g-5",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ge-5",
+                  "source": "g-4",
+                  "target": "g-6"
+                },
+                {
+                  "id": "ge-6",
+                  "source": "g-5",
+                  "target": "g-6"
+                },
+                {
+                  "id": "ge-7",
+                  "source": "g-6",
+                  "target": "g-7",
+                  "label": "approved"
+                },
+                {
+                  "id": "ge-8",
+                  "source": "g-7",
+                  "target": "g-8",
+                  "label": "parallel"
+                },
+                {
+                  "id": "ge-9",
+                  "source": "g-7",
+                  "target": "g-9",
+                  "label": "parallel"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "run-mxbyhhgo-dvxx",
+          "workflowId": "wf-template-f",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "triggeredBy": "webhook",
+          "eventDedupeKey": "evt-unique-123",
+          "status": "configuration_required",
+          "startedAt": "2026-12-06T14:47:57.864Z",
+          "finishedAt": "2026-12-06T14:47:57.865Z",
+          "estimatedCostUsd": 0.0004,
+          "checkpoints": [
+            {
+              "nodeId": "f-1",
+              "nodeLabel": "Daily 08:00 Optimization Schedule",
+              "category": "scheduled_task",
+              "status": "completed",
+              "startedAt": "2026-12-06T14:47:57.864Z",
+              "finishedAt": "2026-12-06T14:47:57.864Z",
+              "attempt": 1,
+              "summary": "Verified step \"daily_schedule_trigger\" recorded in workspace state.",
+              "outputPreview": "Verified step \"daily_schedule_trigger\" recorded in workspace state."
+            },
+            {
+              "nodeId": "f-2",
+              "nodeLabel": "Finance Agent: Sales & Ad Spend Audit",
+              "category": "ai_agent",
+              "agentId": "finance_analytics",
+              "status": "configuration_required",
+              "startedAt": "2026-12-06T14:47:57.864Z",
+              "finishedAt": "2026-12-06T14:47:57.864Z",
+              "attempt": 1,
+              "requiredIntegration": "Google Gemini API",
+              "summary": "Configuration Required — Google Gemini API is not connected. Step was NOT simulated.",
+              "error": "GEMINI_API_KEY is not configured in server environment."
+            },
+            {
+              "nodeId": "f-3",
+              "nodeLabel": "Marketing Agent: Trends & Ad Drafts",
+              "category": "ai_agent",
+              "agentId": "marketing",
+              "status": "configuration_required",
+              "startedAt": "2026-12-06T14:47:57.864Z",
+              "finishedAt": "2026-12-06T14:47:57.864Z",
+              "attempt": 1,
+              "requiredIntegration": "Google Gemini API",
+              "summary": "Configuration Required — Google Gemini API is not connected. Step was NOT simulated.",
+              "error": "GEMINI_API_KEY is not configured in server environment."
+            },
+            {
+              "nodeId": "f-4",
+              "nodeLabel": "Supervisor Agent: Executive Summary",
+              "category": "ai_agent",
+              "agentId": "supervisor",
+              "status": "configuration_required",
+              "startedAt": "2026-12-06T14:47:57.864Z",
+              "finishedAt": "2026-12-06T14:47:57.865Z",
+              "attempt": 1,
+              "requiredIntegration": "Google Gemini API",
+              "summary": "Configuration Required — Google Gemini API is not connected. Step was NOT simulated.",
+              "error": "GEMINI_API_KEY is not configured in server environment."
+            },
+            {
+              "nodeId": "f-5",
+              "nodeLabel": "Deliver Daily Owner Briefing",
+              "category": "notification",
+              "status": "completed",
+              "startedAt": "2026-12-06T14:47:57.865Z",
+              "finishedAt": "2026-12-06T14:47:57.865Z",
+              "attempt": 1,
+              "summary": "Verified step \"send_executive_digest\" recorded in workspace state.",
+              "outputPreview": "Verified step \"send_executive_digest\" recorded in workspace state."
+            }
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "id": "olog-mxbyhhgr-sl2m",
+          "timestamp": "2026-12-06T14:47:57.867Z",
+          "runId": "appr-appr-ad-01",
+          "workflowName": "Publish Meta & Snapchat Winter Leather Capsule Campaign",
+          "agentId": "advertising",
+          "action": "Approval Decision: REJECTED",
+          "status": "info",
+          "dataUsed": "{\"channels\":\"Meta Ads Manager + Snapchat Ads\",\"dailyBudgetUsd\":32,\"durationDays\":14,\"initialCampaignStatus\":\"PAUSED_UNTIL_CONFIRMED\",\"targetRoas\":3.4}",
+          "result": "Owner QA marked approval \"Publish Meta & Snapchat Winter Leather Capsule Campaign\" as rejected. Note: Adjust budget first",
+          "error": null
+        },
+        {
+          "id": "olog-mxbyhhgp-hwrw",
+          "timestamp": "2026-12-06T14:47:57.865Z",
+          "runId": "run-mxbyhhgo-dvxx",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "agentId": "system",
+          "action": "Deliver Daily Owner Briefing",
+          "status": "completed",
+          "dataUsed": "{\"workflowId\":\"wf-template-f\",\"nodeId\":\"f-5\"}",
+          "result": "Verified step \"send_executive_digest\" recorded in workspace state.",
+          "error": null
+        },
+        {
+          "id": "olog-mxbyhhgp-q6a1",
+          "timestamp": "2026-12-06T14:47:57.865Z",
+          "runId": "run-mxbyhhgo-dvxx",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "agentId": "supervisor",
+          "action": "Supervisor Agent: Executive Summary",
+          "status": "configuration_required",
+          "dataUsed": "{\"workflowId\":\"wf-template-f\",\"nodeId\":\"f-4\"}",
+          "result": "Configuration Required — Google Gemini API is not connected. Step was NOT simulated.",
+          "error": "GEMINI_API_KEY is not configured in server environment."
+        },
+        {
+          "id": "olog-mxbyhhgp-7yn0",
+          "timestamp": "2026-12-06T14:47:57.865Z",
+          "runId": "run-mxbyhhgo-dvxx",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "agentId": "marketing",
+          "action": "Marketing Agent: Trends & Ad Drafts",
+          "status": "configuration_required",
+          "dataUsed": "{\"workflowId\":\"wf-template-f\",\"nodeId\":\"f-3\"}",
+          "result": "Configuration Required — Google Gemini API is not connected. Step was NOT simulated.",
+          "error": "GEMINI_API_KEY is not configured in server environment."
+        },
+        {
+          "id": "olog-mxbyhhgp-arwf",
+          "timestamp": "2026-12-06T14:47:57.865Z",
+          "runId": "run-mxbyhhgo-dvxx",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "agentId": "finance_analytics",
+          "action": "Finance Agent: Sales & Ad Spend Audit",
+          "status": "configuration_required",
+          "dataUsed": "{\"workflowId\":\"wf-template-f\",\"nodeId\":\"f-2\"}",
+          "result": "Configuration Required — Google Gemini API is not connected. Step was NOT simulated.",
+          "error": "GEMINI_API_KEY is not configured in server environment."
+        },
+        {
+          "id": "olog-mxbyhhgp-lyph",
+          "timestamp": "2026-12-06T14:47:57.865Z",
+          "runId": "run-mxbyhhgo-dvxx",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "agentId": "system",
+          "action": "Daily 08:00 Optimization Schedule",
+          "status": "completed",
+          "dataUsed": "{\"workflowId\":\"wf-template-f\",\"nodeId\":\"f-1\"}",
+          "result": "Verified step \"daily_schedule_trigger\" recorded in workspace state.",
+          "error": null
+        },
+        {
+          "id": "log-seed-1",
+          "timestamp": "2026-12-06T14:29:57.861Z",
+          "runId": "run-seed-1",
+          "workflowName": "Workflow F: Daily Business Optimization",
+          "agentId": "supervisor",
+          "action": "Daily Store Health & Conflict Audit",
+          "status": "completed",
+          "dataUsed": "Yahivo catalog (6 SKUs), 5 fulfillment orders, 3 approval requests",
+          "result": "Verified zero duplicate actions; routed 3 pending financial approvals to Central Approval Center.",
+          "error": null
+        },
+        {
+          "id": "log-seed-2",
+          "timestamp": "2026-12-06T14:09:57.861Z",
+          "runId": "run-seed-2",
+          "workflowName": "Workflow C: AI Advertising Campaign",
+          "agentId": "advertising",
+          "action": "Prepare Meta & Snapchat Campaign Drafts",
+          "status": "awaiting_approval",
+          "dataUsed": "Structured Leather Tote ($149) · GCC Audience 24-44",
+          "result": "Paused at Mandatory Human Approval Gate ($450 estimated spend). No ad published.",
+          "error": null
+        },
+        {
+          "id": "log-seed-3",
+          "timestamp": "2026-12-06T14:05:57.861Z",
+          "runId": "run-seed-3",
+          "workflowName": "Workflow B: Order to Delivery",
+          "agentId": "delivery",
+          "action": "Shopify & Tapstitch POD Tracking Check",
+          "status": "configuration_required",
+          "dataUsed": "Order #YH-1047 (2x Heavyweight Cotton Oversized Hoodie)",
+          "result": "Configuration Required: SHOPIFY_STORE_DOMAIN / SHOPIFY_ADMIN_ACCESS_TOKEN not set. Picking list saved locally; live Shopify fulfillment lookup skipped honestly.",
+          "error": "Missing SHOPIFY_STORE_DOMAIN or SHOPIFY_ADMIN_ACCESS_TOKEN in server secrets."
+        }
+      ],
+      "approvals": [
+        {
+          "id": "appr-ad-01",
+          "category": "ad_campaign",
+          "title": "Publish Meta & Snapchat Winter Leather Capsule Campaign",
+          "summary": "AI Advertising Agent created 3 A/B creative variations for Yahivo Structured Tote ($149) targeting GCC shoppers aged 24-44. Requires explicit authorization before publishing.",
+          "requestedByAgent": "advertising",
+          "workflowId": "wf-template-c",
+          "estimatedFinancialImpactUsd": 450,
+          "payloadPreview": {
+            "channels": "Meta Ads Manager + Snapchat Ads",
+            "dailyBudgetUsd": 32,
+            "durationDays": 14,
+            "initialCampaignStatus": "PAUSED_UNTIL_CONFIRMED",
+            "targetRoas": 3.4
+          },
+          "status": "rejected",
+          "createdAt": "2026-12-06T14:09:57.861Z",
+          "decidedAt": "2026-12-06T14:47:57.867Z",
+          "decidedBy": "Owner QA",
+          "decisionNote": "Adjust budget first"
+        },
+        {
+          "id": "appr-disc-02",
+          "category": "discount_campaign",
+          "title": "Consented Abandoned Cart 10% Recovery Offer",
+          "summary": "AI Sales Agent identified 14 consented abandoned checkouts above $120 in the past 48 hours and recommends a single-use 10% code (YAHIVO10) capped at 48h.",
+          "requestedByAgent": "sales",
+          "workflowId": "wf-template-d",
+          "estimatedFinancialImpactUsd": 168,
+          "payloadPreview": {
+            "code": "YAHIVO10",
+            "discountPercent": 10,
+            "eligibleOptInCustomers": 14,
+            "expiryHours": 48
+          },
+          "status": "pending",
+          "createdAt": "2026-12-06T13:35:57.861Z",
+          "decidedAt": null,
+          "decidedBy": null,
+          "decisionNote": null
+        },
+        {
+          "id": "appr-refund-03",
+          "category": "refund",
+          "title": "Partial Refund Review — Order #YH-1042 (Damaged Gift Box)",
+          "summary": "AI Customer Service Agent verified customer identity and escalated a $25 partial refund request for transit box scuffing. Automatic refunds are strictly disabled without owner approval.",
+          "requestedByAgent": "customer_service",
+          "estimatedFinancialImpactUsd": 25,
+          "payloadPreview": {
+            "orderNumber": "#YH-1042",
+            "customerVerified": true,
+            "requestedAmountUsd": 25,
+            "reason": "Outer gift packaging scuffed in transit"
+          },
+          "status": "pending",
+          "createdAt": "2026-12-06T12:52:57.861Z",
+          "decidedAt": null,
+          "decidedBy": null,
+          "decisionNote": null
+        }
+      ],
+      "fulfillmentPipeline": [
+        {
+          "id": "ful-1048",
+          "orderNumber": "#YH-1048",
+          "customerName": "Noura Al-Mansoor",
+          "itemsSummary": "1x Structured Leather Tote (Sand) · 1x Silk Twill Scarf",
+          "totalUsd": 214,
+          "paymentStatus": "paid",
+          "stage": "awaiting_picking",
+          "supplier": "Internal Warehouse",
+          "trackingNumber": null,
+          "issueNote": null,
+          "updatedAt": "2026-12-06T14:47:57.861Z"
+        },
+        {
+          "id": "ful-1047",
+          "orderNumber": "#YH-1047",
+          "customerName": "Tariq Al-Suwaidi",
+          "itemsSummary": "2x Heavyweight Cotton Oversized Hoodie (Charcoal, L)",
+          "totalUsd": 178,
+          "paymentStatus": "paid",
+          "stage": "awaiting_packing",
+          "supplier": "Tapstitch Print-on-Demand",
+          "trackingNumber": null,
+          "issueNote": "Configure SHOPIFY_STORE_DOMAIN & SHOPIFY_ADMIN_ACCESS_TOKEN to fetch live Tapstitch fulfillment tracking from Shopify.",
+          "updatedAt": "2026-12-06T14:47:57.861Z"
+        },
+        {
+          "id": "ful-1046",
+          "orderNumber": "#YH-1046",
+          "customerName": "Elena Rostova",
+          "itemsSummary": "1x Minimalist Brass Cuff Bracelet",
+          "totalUsd": 89,
+          "paymentStatus": "paid",
+          "stage": "awaiting_fulfillment",
+          "supplier": "3PL Carrier",
+          "trackingNumber": null,
+          "issueNote": null,
+          "updatedAt": "2026-12-06T14:47:57.861Z"
+        },
+        {
+          "id": "ful-1045",
+          "orderNumber": "#YH-1045",
+          "customerName": "Khalid Al-Thani",
+          "itemsSummary": "1x Weekender Leather Duffle (Espresso)",
+          "totalUsd": 320,
+          "paymentStatus": "paid",
+          "stage": "shipped",
+          "supplier": "3PL Carrier",
+          "trackingNumber": "DEMO-TRK-994821",
+          "issueNote": null,
+          "updatedAt": "2026-12-06T14:47:57.861Z"
+        },
+        {
+          "id": "ful-1043",
+          "orderNumber": "#YH-1043",
+          "customerName": "Maha Al-Harbi",
+          "itemsSummary": "1x Embroidered Linen Resort Shirt (M)",
+          "totalUsd": 112,
+          "paymentStatus": "paid",
+          "stage": "delivery_issue",
+          "supplier": "Tapstitch Print-on-Demand",
+          "trackingNumber": "DEMO-TRK-994102",
+          "issueNote": "Carrier scan delayed >48h at regional hub — Workflow E queued proactive customer update.",
+          "updatedAt": "2026-12-06T14:47:57.861Z"
+        }
+      ],
+      "metrics": {
+        "activeAgentsCount": 9,
+        "runningWorkflowsCount": 0,
+        "completedWorkflowsCount": 65,
+        "failedWorkflowsCount": 2,
+        "pendingApprovalsCount": 2,
+        "messagesAnsweredByAi": 128,
+        "ordersAwaitingPicking": 1,
+        "ordersAwaitingPacking": 1,
+        "ordersAwaitingFulfillment": 1,
+        "shippedOrders": 1,
+        "deliveryIssues": 1,
+        "adsGenerated": 14,
+        "adsAwaitingApproval": 0,
+        "activeAds": 0,
+        "revenueUsd": 14820,
+        "aiAssistedSalesUsd": 4390,
+        "aiOperatingCostsUsd": 14.82,
+        "advertisingSpendUsd": 1240,
+        "estimatedTimeSavedHours": 62.9
+      },
+      "auditTrail": [
+        {
+          "id": "oaud-mxbyhhgr-ydk4",
+          "timestamp": "2026-12-06T14:47:57.867Z",
+          "actor": "Owner QA",
+          "action": "APPROVAL_REJECTED",
+          "target": "Publish Meta & Snapchat Winter Leather Capsule Campaign",
+          "detail": "Adjust budget first"
+        },
+        {
+          "id": "oaud-mxbyhhgp-hehx",
+          "timestamp": "2026-12-06T14:47:57.865Z",
+          "actor": "webhook",
+          "action": "WORKFLOW_EXECUTED",
+          "target": "Workflow F: Daily Business Optimization",
+          "detail": "Run run-mxbyhhgo-dvxx finished with status \"configuration_required\" (5 checkpoints)."
+        },
+        {
+          "id": "oaud-1",
+          "timestamp": "2026-12-06T14:47:57.861Z",
+          "actor": "System",
+          "action": "ORCHESTRATOR_INITIALIZED",
+          "target": "ws-test-dedupe",
+          "detail": "Central AI Workflow Orchestrator initialized in Smart Autopilot safety profile (approval gates enforced)."
+        }
+      ],
+      "lastSupervisorSummary": {
+        "generatedAt": "2026-12-06T14:47:57.861Z",
+        "headline": "Yahivo Operations Ready — 3 Approvals Awaiting Owner Review",
+        "highlights": [
+          "All 8 specialized AI agents are configured with Gemini primary routing and fallback models.",
+          "Workflows A–F are loaded with strict approval checkpoints on paid ads, discounts, and refunds.",
+          "Order #YH-1047 (Tapstitch POD via Shopify) is queued with honest Configuration Required notice until Shopify API tokens are configured."
+        ],
+        "escalations": [
+          "Approve or edit Meta & Snapchat Winter Capsule Campaign ($450 budget) before publication.",
+          "Review $25 partial refund request for Order #YH-1042."
+        ],
+        "recommendations": [
+          "Activate Smart Autopilot to automate routine order picking lists, Shopify tracking sync, and consented customer replies.",
+          "Configure SHOPIFY_STORE_DOMAIN, SHOPIFY_STOREFRONT_ACCESS_TOKEN, and SHOPIFY_ADMIN_ACCESS_TOKEN in Settings > Secrets for live checkout, shipping rates, and Tapstitch tracking."
+        ],
+        "modelUsed": "gemini-4-carbon"
+      }
+    }
+  },
+  "dedupeKeys": {
+    "evt-unique-123": 1796568477862
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Qantara & YAHIVO Commerce OS — AI E-Commerce Platform",
+  "short_name": "YAHIVO OS",
+  "description": "Your entire e-commerce business managed by AI: 1-click Shopify connection, customer support, order fulfillment, and reviewed advertising campaigns.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/assets/aistudio/LOGO_Final-removebg-preview_55092bfa.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/LOGO_Final-removebg-preview_55092bfa.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Qantara Commerce OS",
+  "description": "AI-powered e-commerce management SaaS platform for Shopify stores, unified customer service, advertising studio with human approval, marketing automation, and executive analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
